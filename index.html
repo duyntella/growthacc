@@ -996,6 +996,20 @@ body.mobile-web .obm{display:block;padding:20px 22px 24px}
 .stl{list-style:none;margin:14px 0 0;padding:0}.stl li{display:flex;gap:12px;padding:9px 0;line-height:1.35}.stl li>i{flex:0 0 12px;height:12px;border-radius:50%;margin-top:6px}.stl b{display:block;font-size:15.5px}.stl span{display:block;color:var(--mute);font-size:13.5px;margin-top:1px}
 .tlmini.sh{margin-top:6px}
 body.mobile-web .scr .popt,body.mobile-web .scr .msb{min-height:44px}
+
+/* ===== V8.1 · tách quỹ cuối kỳ: Bạn thực đóng · Lãi · Bảo hiểm đóng hộ ===== */
+.rstk{display:flex;gap:3px;height:18px;border-radius:99px;overflow:hidden;margin:6px 0 12px;background:#EBEEF8}
+.rstk i{display:block;height:100%;min-width:0;transform-origin:left center;animation:rgrow .9s cubic-bezier(.2,.8,.2,1) both}
+.rstk i:nth-child(2){animation-delay:.12s}.rstk i:nth-child(3){animation-delay:.24s}
+@keyframes rgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rleg{display:grid;gap:8px}.rleg.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.rleg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rleg>span{display:block;background:#F6F7FC;border-radius:14px;padding:9px 10px;min-width:0}
+.rleg>span>i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.rleg em{font-style:normal;font-size:12px;color:var(--mute);line-height:1.25}
+.rleg b{display:block;font-size:16px;margin-top:3px;letter-spacing:-.01em;line-height:1.2}
+.rleg small{display:block;font-size:11px;color:var(--mute);margin-top:2px;line-height:1.2}
+.rleg .z b{color:#A5ABC4}
+@media (prefers-reduced-motion:reduce){.rstk i{animation:none}}
 </style></head><body>
 <div id="stage">
 <!-- ===== CHƯƠNG 01 · KHỞI ĐẦU ===== -->
@@ -1243,11 +1257,15 @@ const SHD='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="c
 const TRD='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>';
 const KICK={Dream:'Chọn điều mình muốn',Discover:'Tính thử',Start:'Bắt đầu',Grow:'Theo dõi tiến độ',Adapt:'Điều chỉnh kế hoạch'};
 const NUM={INC:55,ESS:37,BUF:8,SAFE_LO:8,SAFE_HI:10,ESS_M:25,E_TARGET:150,E_START:30,HOME_PRICE:2000,HOME_DP:500,H0:100,H1:2.7,SWITCH:20,RATE:9,YRS:20,RENT:12,EDU_T:60,EDU_S:12,EDU_N:18};
-function months(target,start,mon,ann){if(mon<=0)return Infinity;let b=start,n=0;const r=ann/1200;while(b<target&&n<600){b=b*(1+r)+mon;n++}return n}
-function needMon(target,start,n,ann){const r=ann/1200;if(n<=0)return target-start;let v;if(r===0)v=(target-start)/n;else{const g=Math.pow(1+r,n);v=(target-start*g)*r/(g-1)}return Math.max(0,Math.ceil(v*10-1e-9)/10)}
-function balAt(start,mon,m,ann){let b=start;const r=ann/1200;for(let i=0;i<m;i++)b=b*(1+r)+mon;return b}
-/* balSched: cùng công thức với balAt (b=b*(1+r)+đóng), nhưng khoản đóng khác nhau theo từng tháng. Nếu lịch toàn bằng nhau thì balSched === balAt. */
-function balSched(start,sched,ann){let b=start;const r=ann/1200;for(let i=0;i<sched.length;i++)b=b*(1+r)+sched[i];return b}
+/* ===== CÁCH TÍNH LÃI (lãi đơn theo từng khoản) =====
+   Mỗi khoản được tính lãi riêng = số tiền × lãi suất năm/12 × số tháng khoản đó nằm trong quỹ.
+   - Số đã có ban đầu: nằm trong quỹ suốt kỳ.
+   - Khoản đóng đầu tháng m: nằm trong quỹ từ tháng m đến hết kỳ N → N−m+1 tháng (tháng 1 = N tháng, tháng cuối = 1 tháng).
+   Lãi không cộng dồn vào gốc. Số dư sau m tháng = đã có + các khoản đã đóng + lãi tích từng khoản đến tháng m. */
+function balAt(start,mon,m,ann){const r=ann/1200;return start*(1+r*m)+mon*(m+r*m*(m+1)/2)}
+function balSched(start,sched,ann){const r=ann/1200,m=sched.length;let b=start*(1+r*m);for(let j=1;j<=m;j++)b+=sched[j-1]*(1+r*(m-j+1));return b}
+function months(target,start,mon,ann){if(mon<=0)return Infinity;let n=0;while(balAt(start,mon,n,ann)<target&&n<600)n++;return n}
+function needMon(target,start,n,ann){const r=ann/1200;if(n<=0)return target-start;const v=(target-start*(1+r*n))/(n+r*n*(n+1)/2);return Math.max(0,Math.ceil(v*10-1e-9)/10)}
 /* Lịch đóng của Phương án B theo kịch bản minh họa (cấu hình trong PLAN). */
 function planStory(fm){const N=PLAN.months,cs=PLAN.coverStartMonth,ce=cs+PLAN.coverN,sch=[],tag=[];
   for(let m=1;m<=N;m++){let c=fm,tg='you';
@@ -1256,8 +1274,12 @@ function planStory(fm){const N=PLAN.months,cs=PLAN.coverStartMonth,ce=cs+PLAN.co
     else if(m>=cs&&m<ce)tg='cover'; /* bảo hiểm đóng thay: số tiền vào quỹ bằng khoản đóng theo kế hoạch */
     sch.push(c);tag.push(tg)}
   return{sch,tag}}
-function planSim(opt,fm){const N=PLAN.months,s=S.start,r=opt.rate,o={rate:r,normal:balAt(s,fm,N,r)};
-  if(opt.ins){const st=planStory(fm);o.sch=st.sch;o.tag=st.tag;o.event=balSched(s,st.sch,r);o.cover=st.tag.filter(x=>x==='cover').length*fm}
+/* Phân rã quỹ cuối kỳ: Bạn thực đóng (gồm số đã có) · Lãi minh họa · Bảo hiểm đóng hộ. Mỗi khoản tính lãi riêng như mô tả ở trên. */
+function planBreak(opt,fm,scn){const N=PLAN.months,r=opt.rate/1200,ev=!!opt.ins&&scn==='event',st=ev?planStory(fm):null;let you=S.start,cover=0,intr=S.start*r*N;
+  for(let m=1;m<=N;m++){const c=ev?st.sch[m-1]:fm,tg=ev?st.tag[m-1]:'you';if(tg==='cover')cover+=c;else you+=c;intr+=c*r*(N-m+1)}
+  const R=x=>Math.round(x*10)/10,o={start:R(S.start),you:R(you),intr:R(intr),cover:R(cover)};o.total=Math.round((o.you+o.intr+o.cover)*10)/10;return o}
+function planSim(opt,fm){const o={rate:opt.rate,nb:planBreak(opt,fm,'normal')};o.normal=o.nb.total;
+  if(opt.ins){const st=planStory(fm);o.sch=st.sch;o.tag=st.tag;o.eb=planBreak(opt,fm,'event');o.event=o.eb.total;o.cover=o.eb.cover}
   return o}
 const homeSwitch=()=>{const a=emMon();if(a<=0)return 0;const n=months(NUM.E_TARGET,NUM.E_START,a,0);return isFinite(n)?n:NUM.SWITCH};
 const homeSaved=m=>{const sw=homeSwitch();return NUM.H0+homeMon()*Math.min(m,sw)+S.T*Math.max(0,m-sw)};
@@ -1268,7 +1290,7 @@ const pmt=(P,rate,yrs)=>{const r=rate/1200,n=yrs*12;return P*r/(1-Math.pow(1+r,-
 const S0=()=>({goal:'home',T:9,em:0,tgt:150,start:30,ret:0,splitOpen:false,insRead:false,calcOpen:false,debit:'d2',auto:true,consent:false,created:false,
   month:6,lay:null,tab:'em',hm:12,ready:new Set(),hscn:30,
   chg:'reduce',redMon:4,pauseM:2,wd:20,confirmed:false,
-  eduAmt:60,eduN:18,eduPurpose:'Học phí kỳ tới',eduM:0,eduLeft:18,eduPaid:false,nds:{},tryOpen:false,plan:null,insOK:false,tlM:null,insSt:0});
+  eduAmt:60,eduN:18,eduPurpose:'Học phí kỳ tới',eduM:0,eduLeft:18,eduPaid:false,nds:{},tryOpen:false,plan:null,insOK:false,tlM:null,insSt:0,bScn:'event'});
 let S=S0();
 const emPct=()=>S.goal==='safe'?100:S.em; /* Quỹ an toàn mặc định 0%; nếu Quỹ an toàn là mục tiêu chính thì nhận 100% */
 function emMon(){return Math.round(S.T*emPct()/100*10)/10}
@@ -1599,6 +1621,11 @@ const goalSv=()=>{const g=PLAN.goals.concat(['trip','buy']).includes(mainGoal())
 /* bottom sheet: câu chuyện minh họa (timeline ngắn, tính bằng calculator chung) */
 const tlChips=(tag,n)=>tag.slice(0,n).map((x,i)=>`<i class="tc ${x}" aria-label="Tháng ${i+1}${x==='event'?' · sự kiện':x==='wait'?' · chờ xác minh':x==='cover'?' · bảo hiểm hỗ trợ':' · bạn đóng'}">${i+1}</i>`).join('');
 const tlLegend='<div class="tll"><span><i style="background:#F2C14E"></i>Bạn đóng</span><span><i style="outline:2px solid var(--red);outline-offset:-1px;background:#fff"></i>Sự kiện</span><span><i style="border:2px dashed #9AA1BC;background:#fff"></i>Chờ xác minh</span><span><i style="background:#8C5BC7"></i>Bảo hiểm hỗ trợ</span></div>';
+function calcSheet(r){const fm=monv(),N=PLAN.months,O=PLAN.opt,A=planSim(O.basic,fm),B=planSim(O.protected,fm),rt=O.basic.rate/1200,f2=x=>(Math.round(x*100)/100).toString().replace('.',','),row=(l,m)=>`<div class="kvr"><span>${l}<br><small style="color:var(--mute);font-weight:600">${f1(fm)} triệu × ${vn(O.basic.rate)}%/12 × ${m} tháng</small></span><b>+${f2(fm*rt*m)}</b></div>`,tot=(n,b,ins)=>`<div class="kvr"><span>${n}</span><b>${tr(b.total)}</b></div><div class="kvr" style="font-size:13px;color:var(--mute)"><span>= ${tr(b.you)} bạn đóng + ${tr(b.intr)} lãi${ins?' + '+tr(b.cover)+' bảo hiểm đóng hộ':''}</span><b></b></div>`;
+  openSheet(r,`<div class="kk">Cách tính · minh họa</div><h3 class="ph3" style="font-size:21px">Mỗi khoản đóng được tính lãi riêng</h3><p class="psub">Lãi của mỗi khoản = số tiền × lãi suất/12 × số tháng khoản đó còn nằm trong quỹ. Lãi không cộng dồn vào gốc.</p>
+  <div class="grp">Ví dụ với Phương án A (${vn(O.basic.rate)}%*/năm, ${N} tháng)</div><div class="panel"><div class="kvr"><span>Số đã có<br><small style="color:var(--mute);font-weight:600">${f1(S.start)} triệu × ${vn(O.basic.rate)}%/12 × ${N} tháng</small></span><b>+${f2(S.start*rt*N)}</b></div>${row('Khoản đóng tháng 1',N)}${row('Khoản đóng tháng 12',N-11)}${row('Khoản đóng tháng '+N,1)}<div class="kvr"><span>Tổng lãi của ${N} khoản đóng và số đã có</span><b>+${tr(A.nb.intr)}</b></div></div>
+  <div class="grp">Kết quả cuối kỳ (${N} tháng)</div><div class="panel">${tot('Phương án A',A.nb,false)}${tot('Phương án B · bình thường',B.nb,true)}${tot('Phương án B · có biến cố (minh họa)',B.eb,true)}</div>
+  <div class="note2">* Mức minh họa, không phải lãi suất hay cam kết. Khoản bảo hiểm đóng hộ (nếu có) cũng được tính lãi theo số tháng còn lại. Kết quả có thể khác thực tế.</div><button class="btn o" id="xcc" style="margin-top:12px">Đã hiểu</button>`);Q(r,'#xcc').onclick=()=>closeSheet(r)}
 function insSheet(r){const fm=monv(),B=planSim(PLAN.opt.protected,fm),N=PLAN.months,ev=PLAN.eventMonth,cs=PLAN.coverStartMonth,ce=cs+PLAN.coverN-1,w=PLAN.waitMonths;
   openSheet(r,`<div class="kk">Tình huống minh họa</div><h3 class="ph3" style="font-size:22px">Nếu thu nhập bị gián đoạn thì sao?</h3><p class="psub">Một câu chuyện ngắn để hình dung. Số tháng chỉ là kịch bản minh họa, không phải điều khoản.</p>
   <div class="tlmini sh">${tlChips(B.tag,PLAN.storyMonths)}</div>${tlLegend}
@@ -1781,21 +1808,25 @@ ST.push({f:1,code:'Bước D',date:'Tháng 1/2027 · ngày lương',w(){return S
 /* ---- 3b · Chọn cách tích lũy (sau simulation, trước xác nhận) ---- */
 ST.push({f:1,code:'Bước D2',date:'Tháng 1/2027 · ngày lương',
  bank(){const O=PLAN.opt;return{sig:'Khách hàng đã có mục tiêu, khoản mỗi tháng, số tiền đã có và thời hạn cố định '+PLAN.months+' tháng.',dec:'Hai cách được mô phỏng riêng từ cùng một bộ input bằng calculator chung. Phương án B thêm tình huống biến cố theo kịch bản minh họa.',gr:'Không chọn sẵn phương án. Mức '+vn(O.basic.rate)+'% và '+vn(O.protected.rate)+'% là giả định minh họa, không phải lãi suất hay cam kết. Khoản cộng thêm '+vn(PLAN.bonus)+'% và quyền lợi bảo hiểm theo điều kiện hợp đồng.',kp:['Cấu hình phương án','Mô phỏng chung','Giả định minh bạch']}},
- html(){syncPlan();const g=S.goal,fm=monv(),N=PLAN.months,O=PLAN.opt,A=planSim(O.basic,fm),B=planSim(O.protected,fm),mx=Math.max(A.normal,B.normal,B.event,1),
-  bar=(v,st)=>`<span class="rbar"><i style="width:${Math.max(4,Math.round(v/mx*100))}%;${st}"></i></span>`,
-  pc=(o,tag,body,note)=>`<button type="button" class="popt" data-pl="${o.id}" aria-pressed="${S.plan===o.id}"><span class="po-h"><i class="po-b">${tag}</i><b>${o.name}</b><i class="po-ck" aria-hidden="true"></i></span>${body}<span class="po-n">${note}</span></button>`;
-  const bodyA=`<span class="po-l">Quỹ dự kiến sau ${N} tháng</span><span class="po-v">${tr(A.normal)}</span>${bar(A.normal,'background:#3B6FD9')}`;
-  const bodyB=`<span class="po-l">Bình thường</span><span class="po-v">${tr(B.normal)}</span>${bar(B.normal,'background:#8C5BC7')}<span class="po-l" style="margin-top:14px">Có biến cố · minh họa</span><span class="po-v">${tr(B.event)}</span>${bar(B.event,'background:repeating-linear-gradient(135deg,#8C5BC7 0 6px,#B99BE0 6px 12px)')}`;
+ html(){syncPlan();const g=S.goal,fm=monv(),N=PLAN.months,O=PLAN.opt,A=planSim(O.basic,fm),B=planSim(O.protected,fm),sc=S.bScn||'event',Bb=sc==='event'?B.eb:B.nb,
+  pc=(o,tag,body,note)=>`<button type="button" class="popt" data-pl="${o.id}" aria-pressed="${S.plan===o.id}"><span class="po-h"><i class="po-b">${tag}</i><b>${o.name}</b><i class="po-ck" aria-hidden="true"></i></span>${body}<span class="po-n">${note}</span></button>`,
+  CY='#F2C14E',CI='#3E9B5A',CC='#8C5BC7',
+  brk=(b,ins)=>{const T=Math.max(b.total,1),w=x=>(x/T*100).toFixed(2);return `<span class="po-l">Quỹ dự kiến sau ${N} tháng</span><span class="po-v cu" data-v="${b.total}">${tr(b.total)}</span><span class="rstk" role="img" aria-label="Bạn thực đóng ${tr(b.you)}, lãi minh họa ${tr(b.intr)}${ins?', bảo hiểm đóng hộ '+tr(b.cover):''}"><i style="flex-basis:${w(b.you)}%;background:${CY}"></i><i style="flex-basis:${w(b.intr)}%;background:${CI}"></i>${ins&&b.cover>0?`<i style="flex-basis:${w(b.cover)}%;background:${CC}"></i>`:''}</span><span class="rleg ${ins?'c3':'c2'}"><span><i style="background:${CY}"></i><em>Bạn thực đóng</em><b>${tr(b.you)}</b><small>gồm ${tr(b.start)} đã có</small></span><span><i style="background:${CI}"></i><em>Lãi minh họa</em><b>+${tr(b.intr)}</b></span>${ins?`<span class="${b.cover>0?'':'z'}"><i style="background:${CC}"></i><em>Bảo hiểm đóng hộ</em><b>${b.cover>0?'+':''}${tr(b.cover)}</b></span>`:''}</span>`};
   return `<div class="kk">Discover</div><h3 class="hero-h">Chọn cách tích lũy</h3><p class="psub">Cùng một khoản, cùng thời hạn ${N} tháng. Mỗi cách cho một kết quả dự kiến.</p>
   <div class="inrow"><div><em>Mục tiêu</em><b>${GN[g]}</b></div><div><em>Mỗi tháng</em><b>${tr(fm)}</b></div><div><em>Đã có</em><b>${tr(S.start)}</b></div><div><em>Thời hạn</em><b>${N} tháng</b></div></div>
-  <div class="poptw">${pc(O.basic,'A',bodyA,'Mức minh họa '+vn(O.basic.rate)+'%*/năm. Có thể nhận thêm '+vn(PLAN.bonus)+'%* nếu duy trì đủ '+N+' tháng và đáp ứng điều kiện.')}</div>
-  <div class="poptw">${pc(O.protected,'B',bodyB,'Mức minh họa '+vn(O.protected.rate)+'%*/năm. Có thêm lớp bảo vệ khoản đóng; điều kiện và quyền lợi theo hợp đồng.')}
-   <div class="tlmini">${tlChips(B.tag,PLAN.storyMonths)}</div>${tlLegend}<button type="button" class="lnk sm" id="xstory">Xem tình huống chi tiết</button></div>
-  <div class="hint" style="margin:6px 0 0">* Mức minh họa để so sánh, không phải lãi suất hay cam kết. Kết quả là dự kiến và có thể khác thực tế.</div>
+  <div class="poptw">${pc(O.basic,'A',brk(A.nb,false),'Mức minh họa '+vn(O.basic.rate)+'%*/năm. Có thể nhận thêm '+vn(PLAN.bonus)+'%* nếu duy trì đủ '+N+' tháng và đáp ứng điều kiện.')}</div>
+  <div class="poptw">${pc(O.protected,'B',brk(Bb,true),'Mức minh họa '+vn(O.protected.rate)+'%*/năm. Có thêm lớp bảo vệ khoản đóng; điều kiện và quyền lợi theo hợp đồng.')}
+   <div class="seg" role="group" aria-label="Xem kết quả phương án B theo tình huống" style="grid-template-columns:1fr 1fr;margin-top:10px"><button type="button" data-bs="normal" class="${sc==='normal'?'on':''}" aria-pressed="${sc==='normal'}">Bình thường</button><button type="button" data-bs="event" class="${sc==='event'?'on':''}" aria-pressed="${sc==='event'}">Có biến cố · minh họa</button></div>
+   ${sc==='event'?`<div class="tlmini">${tlChips(B.tag,PLAN.storyMonths)}</div>${tlLegend}<button type="button" class="lnk sm" id="xstory">Xem tình huống chi tiết</button>`:''}</div>
+  <button type="button" class="lnk" id="xcalc" style="margin-top:8px">Xem cách tính lãi</button>
+  <div class="hint" style="margin:6px 0 0">* Mức minh họa để so sánh, không phải lãi suất hay cam kết. Mỗi khoản đóng được tính lãi riêng theo số tháng còn lại trong kỳ. Kết quả là dự kiến và có thể khác thực tế.</div>
   <div class="hint" id="xpick" style="margin:8px 0 0">${S.plan?'':'Chọn một cách để tiếp tục.'}</div>
   <button class="btn ${S.plan?'':'dis'}" id="xgo" aria-disabled="${!S.plan}" style="margin-top:6px">Tiếp tục</button>`},
  bind(r){QA(r,'[data-pl]').forEach(bt=>bt.onclick=()=>{const id=bt.dataset.pl;if(S.plan!==id){S.plan=id;S.insOK=false;S.consent=false;if(id==='protected')S.insRead=false;syncPlan();snd('tick')}rr()});
   const xs=Q(r,'#xstory');if(xs)xs.onclick=()=>insSheet(r);
+  QA(r,'[data-bs]').forEach(bt=>bt.onclick=()=>{S.bScn=bt.dataset.bs;snd('tick');rr()});
+  const xc=Q(r,'#xcalc');if(xc)xc.onclick=()=>calcSheet(r);
+  QA(r,'.cu').forEach(el=>{const v=+el.dataset.v,red=typeof w!=='undefined'&&0;let reduce=false;try{reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}if(reduce||!window.requestAnimationFrame)return;const t0=performance.now(),D=700;const tick=t=>{if(!r.contains(el))return;const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=tr(v*e);if(p<1)requestAnimationFrame(tick);else el.textContent=tr(v)};requestAnimationFrame(tick)});
   Q(r,'#xgo').onclick=()=>{if(!S.plan){toast(r,'Chọn Phương án A hoặc B để tiếp tục.');const t=Q(r,'.popt');if(t&&t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'center'});return}NEXT()}}});
 
 /* ---- 4 · E · Xác nhận (V4.2: một thẻ "Kế hoạch của bạn", chi tiết thu gọn, hai đồng ý tách riêng) ---- */
