@@ -947,6 +947,55 @@ body.mobile-web .scr .splitb,body.mobile-web .scr .panel,body.mobile-web .scr .p
 body.mobile-web #s-idea .mid .kick{margin-bottom:16px}
 body.mobile-web .scr .nd2 .nt{padding-right:34px}
 body.mobile-web .scr .nd2 .x{right:2px;top:2px}
+
+/* ===== v8 · onboarding + plan choice + premium polish ===== */
+.obm{display:none}
+body.mobile-web #s-b1 .txt,body.mobile-web #s-b1 .vis,body.mobile-web #s-idea .mid,body.mobile-web #s-idea .out{display:none}
+body.mobile-web .obm{display:block;padding:20px 22px 24px}
+.obk{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F2C14E}
+.obh{font-size:clamp(30px,8.6vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.02em;color:#fff;margin:12px 0 0}.obh span{color:#F2C14E}
+.obp{font-size:16.5px;line-height:1.5;color:#CDBBAE;margin:12px 0 0}
+.obc{margin-top:22px;background:rgba(255,255,255,.06);border-radius:28px;padding:18px 16px 14px}
+.obn{font-size:40px;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.1}.obl{font-size:14.5px;color:#CDBBAE;margin-top:2px;min-height:21px}
+.obc svg{width:100%;height:auto;display:block;margin:10px 0 6px}
+.obr{display:flex;align-items:center;gap:8px}
+.obr input{flex:1;min-width:0;height:44px;-webkit-appearance:none;appearance:none;background:transparent;margin:0;touch-action:pan-y;cursor:pointer;--p:13%}
+.obr input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#F2C14E var(--p),rgba(255,255,255,.2) var(--p))}
+.obr input::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#F2C14E var(--p),rgba(255,255,255,.2) var(--p))}
+.obr input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid #F2C14E;margin-top:-11px;box-shadow:0 0 0 0 rgba(242,193,78,.6);animation:obp 2.2s ease-out 1.2s 3}
+.obr input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #F2C14E}
+@keyframes obp{0%{box-shadow:0 0 0 0 rgba(242,193,78,.6)}100%{box-shadow:0 0 0 16px rgba(242,193,78,0)}}
+.obs{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;font-weight:700}
+.obd{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#B9A79C;margin-top:2px;padding:0 52px 0 52px}.obd b{color:#fff;font-size:13.5px}
+.obf{min-height:46px;margin-top:16px;font-size:17px;line-height:1.4;color:#E8D8CC}.obf b{color:#F2C14E;font-size:20px}
+.obt{font-size:12.5px;color:#9C8A80;margin:14px 0 0}
+.obg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.obt2{display:block;border:0;border-radius:24px;background:rgba(255,255,255,.07);padding:16px 10px 14px;color:#fff;text-align:center;min-height:148px;transition:background .25s,box-shadow .25s,transform .25s}
+.obt2 svg{width:70px;height:52px}.obt2 b{display:block;font-size:17px;margin-top:6px}.obt2 span{display:block;font-size:13.5px;color:#CDBBAE;margin-top:3px}
+.obt2[aria-pressed=true]{background:rgba(242,193,78,.16);box-shadow:0 0 0 2.5px #F2C14E;transform:translateY(-2px)}
+@media (max-width:359px){.obg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.obr input::-webkit-slider-thumb{animation:none}}
+/* bước D: số dư dự kiến */
+.fundbox{margin-top:14px;padding:2px 0}.fundbox span{display:block;font-size:13.5px;color:var(--mute)}.fundbox b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.15;margin-top:2px}.fundbox small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+/* bước chọn cách tích lũy */
+.inrow{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:14px}.inrow em{display:block;font-style:normal;font-size:12.5px;color:var(--mute)}.inrow b{font-size:17px}
+.poptw{margin-top:18px}
+.popt{display:block;width:100%;min-height:44px;text-align:left;background:#fff;border:0;border-radius:26px;padding:18px 18px 16px;box-shadow:0 14px 34px -22px rgba(30,40,90,.35);font:inherit;color:inherit;transition:box-shadow .25s,background .25s}
+.popt[aria-pressed=true]{background:#FFF8F8;box-shadow:0 0 0 2.5px var(--ind),0 14px 34px -22px rgba(227,30,36,.4)}
+.popt .po-h{display:flex;align-items:center;gap:10px}.popt .po-h b{flex:1;font-size:19px;line-height:1.2}
+.popt .po-b{width:32px;height:32px;border-radius:50%;background:#EEF0F7;color:#151A33;font-style:normal;font-weight:800;display:grid;place-items:center}
+.popt .po-ck{width:28px;height:28px;border-radius:50%;border:2px solid #CBD0E4;display:grid;place-items:center;font-style:normal}
+.popt[aria-pressed=true] .po-ck{background:var(--ind);border-color:var(--ind)}.popt[aria-pressed=true] .po-ck::after{content:"✓";color:#fff;font-size:15px;font-weight:800}
+.popt .po-l{display:block;font-size:13.5px;color:var(--mute);margin-top:14px}.popt .po-v{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 8px}
+.rbar{display:block;height:10px;border-radius:99px;background:#EBEEF8;overflow:hidden}.rbar i{display:block;height:100%;border-radius:99px}
+.popt .po-n{display:block;font-size:13px;color:var(--mute);margin-top:12px;line-height:1.45}
+.tlmini{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:14px}
+.tc{aspect-ratio:1;border-radius:9px;background:#F2C14E;color:#3A2600;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center}
+.tc.cover{background:#8C5BC7;color:#fff}.tc.event{background:#fff;color:var(--red);outline:2.5px solid var(--red);outline-offset:-2px}.tc.wait{background:#fff;color:#6B7390;border:2px dashed #9AA1BC}
+.tll{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mute);margin-top:10px}.tll i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+.stl{list-style:none;margin:14px 0 0;padding:0}.stl li{display:flex;gap:12px;padding:9px 0;line-height:1.35}.stl li>i{flex:0 0 12px;height:12px;border-radius:50%;margin-top:6px}.stl b{display:block;font-size:15.5px}.stl span{display:block;color:var(--mute);font-size:13.5px;margin-top:1px}
+.tlmini.sh{margin-top:6px}
+body.mobile-web .scr .popt,body.mobile-web .scr .msb{min-height:44px}
 </style></head><body>
 <div id="stage">
 <!-- ===== CHƯƠNG 01 · KHỞI ĐẦU ===== -->
@@ -1134,7 +1183,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const stage=$('#stage'),fx=$('#fx'),fxc=fx.getContext('2d');
 let SC=1,PT=false;
 /* ---------- FLOW whitelist duy nhất: điều khiển BEATS, progress, hash, next/prev, swipe ---------- */
-const FLOW={sections:['s-b1','s-idea','s-exp'],expSteps:9,mobileMax:767};
+const FLOW={sections:['s-b1','s-idea','s-exp'],expSteps:10,mobileMax:767};
 let MOBILE=false,MODE=null;const HOMES=new Map(),app=document.getElementById('customer-app');
 const isMobileEnv=()=>innerWidth<=FLOW.mobileMax||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=820);
 function relocate(el,to){if(!el)return;if(to){if(!HOMES.has(el)){const ph=document.createComment('home');el.parentNode.insertBefore(ph,el);HOMES.set(el,ph)}to.appendChild(el)}else{const ph=HOMES.get(el);if(ph&&ph.parentNode)ph.parentNode.insertBefore(el,ph)}}
@@ -1184,7 +1233,8 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* ---------- illustrative persona numbers (triệu ₫) ---------- */
 /* ---------- PLAN CONFIG · số liệu demo tập trung (concept, chưa phải báo giá) ---------- */
 const PLAN={months:24,bonus:0.5,cycle:12,premiumMonths:[1,13],
-  monthly:10,coverN:3,coverTotal:30,eventM:3,coverFrom:6, /* ví dụ minh họa: sự kiện tháng 3, 3 kỳ hỗ trợ hiển thị từ tháng 6 (chưa chốt quy tắc chờ/hiệu lực) */
+  coverN:3,eventMonth:4,waitMonths:[5],coverStartMonth:6,resumeMonth:9,storyMonths:10, /* KỊCH BẢN MINH HỌA, chưa phải điều khoản: sự kiện tháng 4, tháng 5 chờ/xác minh, tháng 6-8 có 3 khoản hỗ trợ, tháng 9 khách hàng đóng lại. */
+
   goals:['home','edu'], /* chỉ Mua nhà và Học cho con có lựa chọn bảo hiểm */
   opt:{basic:{id:'basic',name:'Chỉ tích lũy',rate:7,ins:false},protected:{id:'protected',name:'Tích lũy + bảo hiểm',rate:5,ins:true}},
   stLabel:['Chưa phát sinh sự kiện','Minh họa · hồ sơ đang xem xét','Minh họa · có kỳ được hỗ trợ','Minh họa · hết kỳ hỗ trợ']};
@@ -1196,6 +1246,19 @@ const NUM={INC:55,ESS:37,BUF:8,SAFE_LO:8,SAFE_HI:10,ESS_M:25,E_TARGET:150,E_STAR
 function months(target,start,mon,ann){if(mon<=0)return Infinity;let b=start,n=0;const r=ann/1200;while(b<target&&n<600){b=b*(1+r)+mon;n++}return n}
 function needMon(target,start,n,ann){const r=ann/1200;if(n<=0)return target-start;let v;if(r===0)v=(target-start)/n;else{const g=Math.pow(1+r,n);v=(target-start*g)*r/(g-1)}return Math.max(0,Math.ceil(v*10-1e-9)/10)}
 function balAt(start,mon,m,ann){let b=start;const r=ann/1200;for(let i=0;i<m;i++)b=b*(1+r)+mon;return b}
+/* balSched: cùng công thức với balAt (b=b*(1+r)+đóng), nhưng khoản đóng khác nhau theo từng tháng. Nếu lịch toàn bằng nhau thì balSched === balAt. */
+function balSched(start,sched,ann){let b=start;const r=ann/1200;for(let i=0;i<sched.length;i++)b=b*(1+r)+sched[i];return b}
+/* Lịch đóng của Phương án B theo kịch bản minh họa (cấu hình trong PLAN). */
+function planStory(fm){const N=PLAN.months,cs=PLAN.coverStartMonth,ce=cs+PLAN.coverN,sch=[],tag=[];
+  for(let m=1;m<=N;m++){let c=fm,tg='you';
+    if(m===PLAN.eventMonth)tg='event';
+    else if(PLAN.waitMonths.includes(m)){c=0;tg='wait'}
+    else if(m>=cs&&m<ce)tg='cover'; /* bảo hiểm đóng thay: số tiền vào quỹ bằng khoản đóng theo kế hoạch */
+    sch.push(c);tag.push(tg)}
+  return{sch,tag}}
+function planSim(opt,fm){const N=PLAN.months,s=S.start,r=opt.rate,o={rate:r,normal:balAt(s,fm,N,r)};
+  if(opt.ins){const st=planStory(fm);o.sch=st.sch;o.tag=st.tag;o.event=balSched(s,st.sch,r);o.cover=st.tag.filter(x=>x==='cover').length*fm}
+  return o}
 const homeSwitch=()=>{const a=emMon();if(a<=0)return 0;const n=months(NUM.E_TARGET,NUM.E_START,a,0);return isFinite(n)?n:NUM.SWITCH};
 const homeSaved=m=>{const sw=homeSwitch();return NUM.H0+homeMon()*Math.min(m,sw)+S.T*Math.max(0,m-sw)};
 const homeDoneM=()=>{let m=0;while(homeSaved(m)<NUM.HOME_DP&&m<200)m++;return m};
@@ -1287,6 +1350,28 @@ H['s-b1']=()=>drawB1();
   const o=[['home','Mua nhà','Căn nhà đầu tiên'],['cap','Học cho con','Học phí đúng hạn'],['plane','Chuyến đi','Đi mà không lo'],['shield','Quỹ an toàn','Yên tâm khi đổi']];
   $('#outcomes').innerHTML=o.map((x,i)=>`<div class="oc rv" ${dl(i,2.4)}>${icon(x[0],'#F2C14E',5,2.8+i*.25)}<b>${x[1]}</b><span>${x[2]}</span></div>`).join('')})();
 
+/* ---------- Onboarding mobile: trang 1 (kéo ngày) + trang 2 (chọn mục tiêu). Desktop giữ nguyên slide cũ. ---------- */
+let OBGOAL=null;
+(function(){
+  const EV=[[5,NUM.INC,'Lương về'],[8,-12,'Nhà ở, trả góp'],[14,-13,'Ăn uống, đi lại'],[20,-12,'Học phí, bảo hiểm, gia đình']];
+  if(EV.slice(1).reduce((a,e)=>a-e[1],0)!==NUM.ESS)console.warn('Onboarding: tổng chi khác NUM.ESS');
+  const bal=d=>EV.reduce((a,e)=>a+(e[0]<=d?e[1]:0),0),last=d=>EV.filter(e=>e[0]<=d).pop(),X=d=>8+(d-1)/29*304,Y=b=>124-b/NUM.INC*108;
+  const path=d=>{let p='M'+X(1)+' '+Y(0),pv=0;for(let k=2;k<=d;k++){const b=bal(k);if(b!==pv){p+=' L'+X(k)+' '+Y(pv)+' L'+X(k)+' '+Y(b);pv=b}}return p+' L'+X(d)+' '+Y(pv)};
+  const r1=$('#s-b1'),r2=$('#s-idea');
+  r1.insertAdjacentHTML('beforeend',`<div class="obm" id="ob1"><div class="obk">Growth Account</div><h1 class="obh">Lương về ngày 5. <span>Cuối tháng, tiền đã đi đâu?</span></h1><p class="obp">Kéo thanh để xem số dư qua từng ngày của một tháng bình thường.</p>
+   <div class="obc"><div class="obn" id="ob1n"></div><div class="obl" id="ob1l"></div><svg id="ob1s" viewBox="0 0 320 140" role="img" aria-label="Số dư theo ngày trong tháng (minh họa)"></svg>
+   <div class="obr"><button type="button" class="obs" id="ob1m" aria-label="Lùi một ngày">−</button><input type="range" id="ob1r" min="1" max="30" step="1" value="5" aria-label="Ngày trong tháng"><button type="button" class="obs" id="ob1p" aria-label="Tiến một ngày">+</button></div><div class="obd"><span>Ngày 1</span><b id="ob1d"></b><span>Ngày 30</span></div></div>
+   <div class="obf" id="ob1f" aria-live="polite"></div><p class="obt">Một tháng bình thường · Số liệu minh họa · Prototype tương tác</p></div>`);
+  const rg=$('#ob1r'),upd=()=>{const d=+rg.value,b=bal(d),e=last(d);$('#ob1n').textContent=f1(b)+' triệu';$('#ob1l').textContent=e?e[2]+' · '+(e[1]>0?'+':'−')+Math.abs(e[1]):'Chưa có lương';$('#ob1d').textContent='Ngày '+d;
+    $('#ob1s').innerHTML=`<path d="${path(30)}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3" stroke-linejoin="round"/><path d="${path(d)}" fill="none" stroke="#F2C14E" stroke-width="4" stroke-linejoin="round"/><line x1="${X(d)}" x2="${X(d)}" y1="10" y2="124" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 4"/><circle cx="${X(d)}" cy="${Y(b)}" r="8" fill="#F2C14E" stroke="#1B0F0D" stroke-width="3"/>`;
+    $('#ob1f').innerHTML=d>=EV[EV.length-1][0]?`<b>${f1(bal(30))} triệu</b> chưa thuộc về điều gì khi tháng kết thúc.`:'';rg.style.setProperty('--p',((d-1)/29*100)+'%')};
+  rg.addEventListener('input',upd);$('#ob1m').onclick=()=>{rg.value=Math.max(1,+rg.value-1);upd()};$('#ob1p').onclick=()=>{rg.value=Math.min(30,+rg.value+1);upd()};upd();
+  const G=[['home','home','Mua nhà','Căn nhà đầu tiên'],['edu','cap','Học cho con','Học phí đúng hạn'],['trip','plane','Chuyến đi','Đi mà không lo'],['safe','shield','Quỹ an toàn','Yên tâm khi đổi thay']];
+  r2.insertAdjacentHTML('beforeend',`<div class="obm" id="ob2"><div class="obk">Make Tomorrow Feel Real</div><h2 class="obh">Đừng chỉ để dành tiền. <span>Hãy chuẩn bị cho điều tiền sẽ làm được.</span></h2><p class="obp">Chạm để chọn điều bạn muốn chuẩn bị. Mình sẽ cùng tính ở bước sau.</p>
+   <div class="obg" role="group" aria-label="Chọn mục tiêu">${G.map(g=>`<button type="button" class="obt2" data-og="${g[0]}" aria-pressed="false">${icon(g[1],'#F2C14E',5,0)}<b>${g[2]}</b><span>${g[3]}</span></button>`).join('')}</div><p class="obt">Có thể đổi mục tiêu ở bước sau · Prototype tương tác</p></div>`);
+  const sel=g=>{OBGOAL=g;S.goal=g;$$('#ob2 [data-og]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.og===g))};
+  $$('#ob2 [data-og]').forEach(b=>b.onclick=()=>{sel(b.dataset.og);snd('tick')});sel('home');
+})();
 /* ---------- Promise ---------- */
 (function(){
   const s=[['1','Bạn chọn điều quan trọng','Nhà, học cho con, quỹ an toàn, chuyến đi.'],['2','Ngân hàng tính kế hoạch phù hợp','Vừa sức với dòng tiền, có số và có ngày.'],['3','Thực hiện từng bước sau kỳ lương','Khoản đóng nhỏ, đều, đúng lúc.'],['4','Kế hoạch tiếp tục khi đời đổi','Giảm, tạm dừng, rút một phần mà không làm lại từ đầu.']];
@@ -1511,16 +1596,37 @@ const isB=()=>!!(planOn()&&planOn().ins);
 function syncPlan(){if(!planElig()){S.plan=null;S.insOK=false}S.ret=planOn()?planOn().rate:0}
 const goalTgt=()=>{const g=PLAN.goals.concat(['trip','buy']).includes(mainGoal())?mainGoal():'home';return g==='home'?NUM.HOME_DP:g==='edu'?S.eduAmt:g==='trip'?60:40};
 const goalSv=()=>{const g=PLAN.goals.concat(['trip','buy']).includes(mainGoal())?mainGoal():'home';if(g==='home')return homeSaved(S.hm);if(g==='edu')return Math.min(S.eduAmt,balAt(NUM.EDU_S,eduMon(),S.eduM,0));if(g==='trip'){const m=S.tripM==null?6:S.tripM;return Math.min(60,homeMon()*m)}const m=S.buyM==null?5:S.buyM;return Math.min(40,3*m)};
-/* bottom sheet: Xem quyền lợi bảo hiểm (ngắn · timeline 24 tháng chỉ nằm ở đây) */
-function insSheet(r){const N=PLAN.months,cvr=i=>i>=PLAN.coverFrom&&i<PLAN.coverFrom+PLAN.coverN;
-  let g='';for(let i=1;i<=N;i++){if((i-1)%PLAN.cycle===0)g+=`<div class="tlc">Chu kỳ ${(i-1)/PLAN.cycle+1} · tháng ${i}–${i+PLAN.cycle-1}</div>`;g+=`<div class="tm ${cvr(i)?'cv':''} ${PLAN.premiumMonths.includes(i)?'pr':''}" aria-label="Tháng ${i}${cvr(i)?' · bảo hiểm hỗ trợ (minh họa)':''}${PLAN.premiumMonths.includes(i)?' · kỳ thu phí':''}">${i}</div>`}
-  openSheet(r,`<div class="kk">Quyền lợi bảo hiểm · minh họa</div><h3 class="ph3" style="font-size:21px">Lớp bảo vệ cho kế hoạch của bạn</h3><p class="psub">Nếu gặp sự kiện thuộc phạm vi bảo hiểm, doanh nghiệp bảo hiểm có thể hỗ trợ tối đa ${PLAN.coverN} khoản đóng tích lũy theo điều kiện hợp đồng.</p>
-  <div class="exbig"><small>Ví dụ minh họa</small><b>Bạn dành ${PLAN.monthly} triệu/tháng → quyền lợi hỗ trợ tối đa ${PLAN.coverTotal} triệu (${PLAN.coverN} tháng đóng tiền)</b></div>
-  <div class="grp">${N} tháng · hai chu kỳ ${PLAN.cycle} tháng</div><div class="tl24" id="xtl">${g}</div><div class="tll"><span><i style="background:#F2C14E"></i>Bạn đóng</span><span><i style="background:var(--purple)"></i>Bảo hiểm hỗ trợ</span><span><i style="background:var(--red);border-radius:50%"></i>Kỳ thu phí</span></div>
-  <div class="hint" style="margin-top:6px">Vị trí các kỳ được hỗ trợ trên dòng thời gian chỉ để minh họa, chưa phải quy tắc đã xác nhận.</div>
-  <div class="note2">Khoản cộng thêm ${vn(PLAN.bonus)}%* của Phương án A chưa áp dụng khi bảo hiểm đóng thay; quy tắc sẽ theo quyết định chính thức. Phí bảo hiểm, thời gian chờ, sự kiện được bảo hiểm, điều kiện và loại trừ sẽ theo hợp đồng chính thức. Phí: theo hợp đồng · đang cập nhật. Quyền lợi chỉ được hỗ trợ sau khi tiếp nhận và xác minh.</div><button class="btn" id="xic" style="margin-top:10px">Đã hiểu</button>`);
-  Q(r,'#xic').onclick=()=>{S.insRead=true;closeSheet(r);const c=ST[CURK]&&ST[CURK].code;if(c==='Bước D'||c==='Bước E')rr()}}
-const protBank=c=>{if(!isB())return '';const m={'Bước D':'Ghi nhận lựa chọn bảo hiểm do khách hàng chủ động chọn (không chọn sẵn). Phí bảo hiểm tách riêng khỏi khoản tích lũy, hiện chưa có số phí được phê duyệt.','Bước E':'Lưu đồng ý đăng ký bảo hiểm tách biệt với đồng ý trích tiền; ô đồng ý không được chọn sẵn.','Bước G':'Theo dõi trạng thái hợp đồng/quyền lợi, xác định điều kiện sự kiện, ghi nhận các tháng đóng thay và cập nhật tiến độ. Khoản được bảo hiểm hỗ trợ theo dõi riêng.','Bước K':'Không tự duyệt quyền lợi khi khách hàng chỉ chọn “thất nghiệp”. Cần tiếp nhận, xác minh, đủ điều kiện theo hợp đồng, rồi mới ghi nhận tháng đóng thay.'}[c];return m?`<dt>Lớp bảo vệ quyền lợi</dt><dd>${m}</dd>`:''};
+/* bottom sheet: câu chuyện minh họa (timeline ngắn, tính bằng calculator chung) */
+const tlChips=(tag,n)=>tag.slice(0,n).map((x,i)=>`<i class="tc ${x}" aria-label="Tháng ${i+1}${x==='event'?' · sự kiện':x==='wait'?' · chờ xác minh':x==='cover'?' · bảo hiểm hỗ trợ':' · bạn đóng'}">${i+1}</i>`).join('');
+const tlLegend='<div class="tll"><span><i style="background:#F2C14E"></i>Bạn đóng</span><span><i style="outline:2px solid var(--red);outline-offset:-1px;background:#fff"></i>Sự kiện</span><span><i style="border:2px dashed #9AA1BC;background:#fff"></i>Chờ xác minh</span><span><i style="background:#8C5BC7"></i>Bảo hiểm hỗ trợ</span></div>';
+function insSheet(r){const fm=monv(),B=planSim(PLAN.opt.protected,fm),N=PLAN.months,ev=PLAN.eventMonth,cs=PLAN.coverStartMonth,ce=cs+PLAN.coverN-1,w=PLAN.waitMonths;
+  openSheet(r,`<div class="kk">Tình huống minh họa</div><h3 class="ph3" style="font-size:22px">Nếu thu nhập bị gián đoạn thì sao?</h3><p class="psub">Một câu chuyện ngắn để hình dung. Số tháng chỉ là kịch bản minh họa, không phải điều khoản.</p>
+  <div class="tlmini sh">${tlChips(B.tag,PLAN.storyMonths)}</div>${tlLegend}
+  <ul class="stl"><li><i style="background:#F2C14E"></i><div><b>Tháng 1 đến ${ev-1}</b><span>Bạn đóng ${tr(fm)} mỗi tháng.</span></div></li>
+  <li><i style="background:var(--red)"></i><div><b>Tháng ${ev}: sự kiện xảy ra</b><span>Thu nhập bị gián đoạn (minh họa). Bạn đóng khoản của tháng này như kế hoạch.</span></div></li>
+  <li><i style="background:#9AA1BC"></i><div><b>Tháng ${w.join(', ')}: chờ xác minh</b><span>Hồ sơ đang được tiếp nhận và xác minh. Kịch bản minh họa: chưa có khoản nào vào quỹ.</span></div></li>
+  <li><i style="background:#8C5BC7"></i><div><b>Tháng ${cs} đến ${ce}: ${PLAN.coverN} khoản hỗ trợ</b><span>${PLAN.coverN} khoản × ${tr(fm)} = ${tr(B.cover)} (minh họa).</span></div></li>
+  <li><i style="background:#F2C14E"></i><div><b>Từ tháng ${PLAN.resumeMonth}</b><span>Bạn đóng lại như kế hoạch.</span></div></li></ul>
+  <div class="exbig"><small>Quỹ dự kiến sau ${N} tháng · mức minh họa ${vn(B.rate)}%*</small><b>Bình thường ${tr(B.normal)} · Có biến cố ${tr(B.event)}</b></div>
+
+  <div class="note2">* Mức minh họa để so sánh, không phải lãi suất hay cam kết. Quyền lợi chỉ được hỗ trợ sau khi tiếp nhận và xác minh theo hợp đồng chính thức. Phí bảo hiểm theo hợp đồng.</div><button class="btn" id="xic" style="margin-top:10px">Đã hiểu</button>`);
+  Q(r,'#xic').onclick=()=>{S.insRead=true;closeSheet(r);const c=ST[CURK]&&ST[CURK].code;if(c==='Bước D2'||c==='Bước E')rr()}}
+/* bottom sheet: khoản dư một lần (thời hạn cố định, hai chế độ tách bạch) */
+function topupSheet(r){const t=trk(),M0=6,b0=t.bal(M0),R=t.from(b0),rate=(emMon()<=0&&mainGoal()==='home')?0:S.ret,nm=t.name==='Quỹ an toàn'?'quỹ an toàn':t.name.toLowerCase(),prev=S.nds.topup||{amt:0,mode:'fund'};
+  if(!isFinite(R)||R<=0){openSheet(r,`<div class="kk">Khoản dư một lần</div><h3 class="ph3" style="font-size:21px">Chưa cần mô phỏng</h3><p class="psub">${R<=0?'Với số liệu minh họa hiện tại, mục tiêu này đã đủ.':'Chưa có khoản đóng hằng tháng cho mục tiêu này.'}</p><button class="btn o" id="xtuc" style="margin-top:12px">Đóng</button>`);Q(r,'#xtuc').onclick=()=>closeSheet(r);return}
+  let mode=prev.mode,amt=prev.amt;const dl=M0+R;
+  openSheet(r,`<div class="kk">Khoản dư một lần · ${nm}</div><h3 class="ph3" style="font-size:21px">Bạn có thêm một khoản dư?</h3><p class="psub">Mốc mục tiêu giữ cố định ở tháng ${dl} (${mmyy(dl)}). Hãy chọn khoản dư dùng để làm gì.</p>
+  <div class="seg" role="group" aria-label="Cách dùng khoản dư"><button type="button" data-tpm="fund">Quỹ cuối kỳ cao hơn</button><button type="button" data-tpm="mon">Giảm khoản đóng hàng tháng</button></div>
+  ${rgx('xtu','Khoản dư một lần',0,30,1,amt,' tr')}
+  <div class="panel" id="xtur"></div><div class="note2" id="xtun"></div><button class="btn" id="xtuc" style="margin-top:12px"></button>`);
+  const sh=Q(r,'.sheet'),tu=Q(r,'#xtu'),set=(id,v)=>{const e=Q(r,'#'+id);if(e)e.textContent=v};
+  const upd=()=>{amt=+tu.value;QA(r,'[data-tpm]').forEach(b=>{const on=b.dataset.tpm===mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});set('xtu_v',tr(amt));
+    if(mode==='fund'){const a=balAt(b0,t.mon,R,rate),b=balAt(b0+amt,t.mon,R,rate);Q(r,'#xtur').innerHTML=`<div class="kvr"><span>Quỹ tại mốc, không có khoản dư</span><b>${tr(a)}</b></div><div class="kvr"><span>Quỹ tại mốc, có khoản dư</span><b>${tr(b)}</b></div><div class="kvr"><span>Cao hơn</span><b>${tr(b-a)}</b></div>`;set('xtun','Khoản đóng hằng tháng giữ nguyên '+tr(t.mon)+'. Không rút ngắn thời hạn.')}
+    else{const a=needMon(t.tgt,b0,R,rate),b=needMon(t.tgt,b0+amt,R,rate);Q(r,'#xtur').innerHTML=`<div class="kvr"><span>Cần đóng mỗi tháng, không có khoản dư</span><b>${tr(a)}</b></div><div class="kvr"><span>Cần đóng mỗi tháng, có khoản dư</span><b>${tr(b)}</b></div><div class="kvr"><span>Giảm</span><b>${tr(Math.max(0,a-b))}</b></div>`;set('xtun','Để vẫn đạt mục tiêu đúng mốc tháng '+dl+'. Khoản đóng hiện tại trong kế hoạch: '+tr(t.mon)+'.')}
+    set('xtuc',amt>0?'Lưu mô phỏng':'Đóng')};
+  initRanges(sh);bindStp(sh);tu.aEL('input',upd);QA(r,'[data-tpm]').forEach(b=>b.onclick=()=>{mode=b.dataset.tpm;upd()});upd();
+  Q(r,'#xtuc').onclick=()=>{if(amt>0){S.nds.topup={amt,mode};snd('ok');closeSheet(r);rr()}else{closeSheet(r)}}}
+const protBank=c=>{if(!isB())return '';const m={'Bước D2':'Ghi nhận lựa chọn bảo hiểm do khách hàng chủ động chọn (không chọn sẵn). Phí bảo hiểm tách riêng khỏi khoản tích lũy, hiện chưa có số phí được phê duyệt.','Bước E':'Lưu đồng ý đăng ký bảo hiểm tách biệt với đồng ý trích tiền; ô đồng ý không được chọn sẵn.','Bước G':'Theo dõi trạng thái hợp đồng/quyền lợi, xác định điều kiện sự kiện, ghi nhận các tháng đóng thay và cập nhật tiến độ. Khoản được bảo hiểm hỗ trợ theo dõi riêng.','Bước K':'Không tự duyệt quyền lợi khi khách hàng chỉ chọn “thất nghiệp”. Cần tiếp nhận, xác minh, đủ điều kiện theo hợp đồng, rồi mới ghi nhận tháng đóng thay.'}[c];return m?`<dt>Lớp bảo vệ quyền lợi</dt><dd>${m}</dd>`:''};
 const eduMon=()=>needMon(S.eduAmt,NUM.EDU_S,S.eduN,0);
 let XT=0,CURK=0;
 const g=id=>Q(SCR,'#'+id);
@@ -1582,7 +1688,7 @@ function impact(){
   if(S.chg==='reduce'){const e=S.redMon*t.sh;end=15+Math.ceil(rem/e-1e-9);mon=f1(S.redMon)+' triệu';txt=`${t.name} nhận ${f1(e)} triệu/tháng thay vì ${f1(t.mon)}.`}
   else if(S.chg==='pause'){end=base+S.pauseM;mon='0 (tạm dừng '+S.pauseM+' tháng)';txt=`Không có khoản mới được chuyển trong ${S.pauseM} tháng.`}
   else if(S.chg==='liquid'){end=15+Math.ceil((rem+S.wd)/t.mon-1e-9);mon=f1(S.T)+' triệu (giữ nguyên)';txt=`Rút ${S.wd} triệu từ phần có thể dùng khi cần (tối đa 50, ví dụ minh họa). Còn lại ${f1(Math.max(0,b-S.wd))} triệu.`}
-  else{mon='Chưa xác nhận';txt='Quyền lợi bảo vệ phụ thuộc điều kiện sản phẩm, chưa thể tính ở bản concept.'}
+  else{mon='Theo hợp đồng';txt='Quyền lợi bảo hiểm phụ thuộc điều kiện hợp đồng nên chưa được tính vào kế hoạch này.'}
   if(rem<=0&&S.chg!=='protect')txt+=' Với số liệu minh họa hiện tại, mục tiêu đã đạt trước thời điểm này nên chưa có tác động về thời gian hoàn thành.';
   return{base,end,mon,txt,b,rem}}
 
@@ -1623,31 +1729,29 @@ ST.push({code:'Bước B',date:'Tháng 1/2027 · ngày lương',w:'safe',
 
 /* ---- 3 · D · Tính thử (V4.2: mô phỏng trên một màn — kéo số, kế hoạch đổi ngay) ---- */
 ST.push({f:1,code:'Bước D',date:'Tháng 1/2027 · ngày lương',w(){return S.goal==='retire'||S.goal==='fix'||S.goal==='car'?'home':S.goal},
- bank(){return{sig:'Khách hàng đã chọn mục tiêu và khoản dành mỗi tháng. Màn tính thử cho thấy số tiền, thời gian dự kiến và cách chia theo lựa chọn của khách hàng.',dec:'Mặc định dành toàn bộ khoản cho mục tiêu chính; Quỹ an toàn là tùy chọn từ 0 đến 100%. Với Mua nhà và Học cho con, cách tích lũy được chọn ngay trong màn này.',gr:'Không chọn sẵn phương án, không mặc định đăng ký bảo hiểm. Giả định luôn đi kèm kết quả; không cam kết lợi suất, thời gian hoàn thành hay quyền lợi bảo hiểm. Các mức 7%, 5%, 0,5% là giả định minh họa, chưa phải mức đã được phê duyệt.',q:'Mức mục tiêu minh họa ở bước này (150 triệu, đã có 30 triệu) khác mốc tiền đặt cọc 500 triệu ở phần theo dõi tiến độ Mua nhà. Cần chủ sản phẩm xác nhận bước tính thử đang tính khoản nào trước khi thống nhất số liệu. Quy tắc khoản cộng thêm 0,5% khi bảo hiểm đóng thay cũng chưa được xác nhận.',kp:['Affordability Engine','Tỉ lệ chia khoản','Cấu hình phương án','Giả định minh bạch']}},
+ bank(){return{sig:'Khách hàng đã chọn mục tiêu và khoản dành mỗi tháng. Màn tính thử chỉ tập trung vào mục tiêu, khoản mỗi tháng, số tiền đã có, thời gian và số dư quỹ dự kiến.',dec:'Mặc định dành toàn bộ khoản cho mục tiêu chính; Quỹ an toàn là tùy chọn từ 0 đến 100%. Cách tích lũy (A hoặc B) được chọn ở bước kế tiếp, sau khi khách hàng đã thấy số tiền và thời gian.',gr:'Không chọn sẵn phương án, không mặc định đăng ký bảo hiểm. Giả định luôn đi kèm kết quả; không cam kết lợi suất, thời gian hoàn thành hay quyền lợi bảo hiểm.  Các mức 7%, 5%, 0,5% là giả định minh họa.',kp:['Affordability Engine','Tỉ lệ chia khoản','Cấu hình phương án','Giả định minh bạch']}},
  html(){syncPlan();const g=S.goal,safe=g==='safe',elig=planElig(),gn=fundName(),O=PLAN.opt,W=worldFor(g,.5);
   const split=safe?`<div class="splitb"><div class="sh2">Chia khoản tiền</div><div class="sbar2"><i style="flex-basis:100%;background:${COL.safe}"></i></div><div class="sumln">100% dành cho Quỹ an toàn</div></div>`
   :`<div class="splitb"><div class="sh2">Chia khoản tiền mỗi tháng</div><div class="sbar2" role="img" aria-label="Cách chia khoản tiền"><i id="xb1" style="background:${COL.goal}"></i><i id="xb2" style="background:${COL.safe}"></i></div><div class="alloc"><div><i style="background:${COL.goal}"></i><b>${gn}</b><span id="xB"></span></div><div><i style="background:${COL.safe}"></i><b>Quỹ an toàn</b><span id="xA"></span></div></div>
    ${S.splitOpen?`<div id="xsplitc">${rgx('xEm','Phần cho Quỹ an toàn',0,100,5,S.em,'%')}<div class="panel" id="xTrade"></div><button type="button" class="lnk" id="xrm">Không cần Quỹ an toàn</button></div>`:`<div class="nudge"><p>Muốn có thêm khoản dự phòng?</p><button type="button" class="lnk" id="xadd">Thêm Quỹ an toàn</button></div>`}<div class="sumln" id="xsum"></div></div>`;
-  const vA='<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#3E9B5A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38l12-12 8 8 16-18"/><path d="M32 16h10v10"/></svg>',vB='<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#8C5BC7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6 17-15 21-9-4-15-11-15-21V11z"/><path d="M17 24l5 5 9-10"/></svg>';
-  const pc=(o,tag,vis,desc,cond)=>`<div class="plc ${o.ins?'b':''} ${S.plan===o.id?'sel':''}"><button type="button" class="plpick" data-pl="${o.id}" aria-pressed="${S.plan===o.id}"><span class="plv">${vis}</span><span class="plm"><span class="plt">${tag}</span><b>${o.name}</b><span class="plrate"><em>${vn(o.rate)}%*</em> /năm · minh họa</span><span class="pld">${desc}</span><span class="plf">${cond}</span></span></button>${o.ins?'<button type="button" class="lnk sm plf" id="xinsb">Xem quyền lợi bảo hiểm</button>':''}</div>`;
-  const cards=elig?`<div class="chsec" id="xcards"><div class="sh2">Chọn cách tích lũy</div><p class="psub" style="margin:3px 0 8px">Chạm để chọn một cách. Bạn có thể đổi trước khi xác nhận.</p>${pc(O.basic,'Phương án A',vA,'Tập trung cho mục tiêu.','Có thể nhận thêm '+vn(PLAN.bonus)+'%* nếu duy trì đủ '+PLAN.months+' tháng và đáp ứng điều kiện.')}${pc(O.protected,'Phương án B',vB,'Thêm lớp bảo vệ khoản đóng.','Điều kiện và quyền lợi theo hợp đồng bảo hiểm.')}<div class="hint" style="margin:0">* Mức minh họa để so sánh, không phải lãi suất hay cam kết.</div></div>`:'';
   return `<div class="kk">Discover</div><h3 class="hero-h">Thử xem mục tiêu này cần bao lâu nhé.</h3><p class="psub">Kéo thử các con số. Kế hoạch sẽ thay đổi ngay bên dưới.</p>
   <div class="ghd"><div class="gcv">${W||'<div class="big">'+GI[g]+'</div>'}</div><div><b>${GN[g]}</b><span>Mục tiêu minh họa</span></div></div>
   <div class="ringw" id="xring">${ring(S.tgt>0?S.start/S.tgt:0,COL.goal)}<div class="ringc"><em>Mục tiêu</em><b id="xk1"></b></div></div><div class="rsub"><span>Bạn đã có <b id="xk2"></b></span><span>Còn lại <b id="xk3"></b></span></div>
   <p class="story" id="xstory"></p>
   <div class="tlx" role="img" aria-label="Dòng thời gian đến ngày dự kiến"><div class="tlt"><i id="xtf"></i><span class="tmk" id="xtm"><b id="xtmb"></b></span><span class="dot" id="xtd"></span></div><div class="tlk"><span>Bây giờ</span><span>12</span><span>24</span><span>36</span><span>48 tháng</span></div></div>
-  <div class="dline" id="xdate"></div>
+  <div class="dline" id="xdate"></div><div class="fundbox"><span>Số dư quỹ dự kiến sau ${PLAN.months} tháng</span><b id="xfund"></b><small>Chưa tính lợi suất · cùng khoản mỗi tháng</small></div>
   ${rgx('xmo','Mỗi tháng dành',2,14,.5,S.T,' tr','big')}<div class="chipg" id="xch"></div>
   ${rgx('xtg','Mục tiêu',60,300,10,S.tgt,' tr')}${rgx('xst','Bạn đã có',0,100,5,S.start,' tr')}
   <div class="hint" style="margin:4px 0 0">Ví dụ minh họa · <button type="button" class="lnk sm" id="xhow">Cách tính</button></div>
-  ${split}${cards}
+  <details class="dtl" id="xspd" ${S.spd||S.splitOpen||S.em>0?'open':''}><summary>Chia một phần cho Quỹ an toàn</summary>${split}</details>
   <div class="hint" id="xpick" style="margin:8px 0 0"></div>
-  <button class="btn" id="xgo" style="margin-top:6px">Dùng kế hoạch này</button>`},
+  <button class="btn" id="xgo" style="margin-top:6px">Tiếp tục</button>`},
  bind(r){const gi=id=>Q(r,'#'+id),safe=S.goal==='safe',gn=fundName(),elig=planElig(),touch=()=>{S.consent=false;S.insOK=false};
   const set=(id,t)=>{const e=gi(id);if(e)e.textContent=t};
-  const blockedMsg=()=>elig&&!S.plan?'Chọn Phương án A hoặc B để tiếp tục.':(!safe&&homeMon()<=0?'Bạn đang chia toàn bộ cho Quỹ an toàn. Hãy dành một phần cho '+gn+' để tiếp tục.':'');
-  const upd=()=>{const a=emMon(),b=homeMon(),fm=monv(),n=months(S.tgt,S.start,fm,S.ret),fin=isFinite(n),done=fin&&n===0,gap=Math.max(0,S.tgt-S.start);
-   set('xk1',tr(S.tgt));set('xk2',tr(S.start));set('xk3',tr(gap));setRing(gi('xring'),S.tgt>0?S.start/S.tgt:0);
+  const blockedMsg=()=>(!safe&&homeMon()<=0?'Bạn đang chia toàn bộ cho Quỹ an toàn. Hãy dành một phần cho '+gn+' để tiếp tục.':'');
+
+  const upd=()=>{const a=emMon(),b=homeMon(),fm=monv(),n=months(S.tgt,S.start,fm,0),fin=isFinite(n),done=fin&&n===0,gap=Math.max(0,S.tgt-S.start);
+   set('xfund',tr(balAt(S.start,fm,PLAN.months,0)));set('xk1',tr(S.tgt));set('xk2',tr(S.start));set('xk3',tr(gap));setRing(gi('xring'),S.tgt>0?S.start/S.tgt:0);
    gi('xmo').value=S.T;gi('xtg').value=S.tgt;gi('xst').value=S.start;initRanges(r);
    set('xmo_v',tr(S.T));set('xtg_v',tr(S.tgt));set('xst_v',tr(S.start));
    const st=`Bạn muốn đạt ${tr(S.tgt)}. Hiện có ${tr(S.start)}. Mỗi tháng dành ${tr(fm)}.`;
@@ -1660,20 +1764,39 @@ ST.push({f:1,code:'Bước D',date:'Tháng 1/2027 · ngày lương',w(){return S
     set('xsum',a>0?gn+': '+tr(b)+'/tháng · Quỹ an toàn: '+tr(a)+'/tháng':'');
     const E=gi('xEm');if(E){E.value=S.em;set('xEm_v',S.em+'%')}
     const tr2=gi('xTrade');if(tr2){if(S.em===0)tr2.innerHTML='<div class="hint" style="margin:0">Toàn bộ khoản mỗi tháng đang đi vào mục tiêu chính.</div>';
-     else{const nS=months(NUM.E_TARGET,NUM.E_START,a,S.ret);tr2.innerHTML=`<div class="kvr"><span>Quỹ an toàn đủ sau</span><b>${isFinite(nS)?'khoảng '+nS+' tháng':'—'}</b></div><div class="kvr"><span>Phần cho ${gn}</span><b>${tr(b)}/tháng</b></div><div class="hint">${b<=0?'Khi chia toàn bộ cho Quỹ an toàn, mục tiêu này chưa có khoản nào.':S.em>=50?'Quỹ an toàn đầy sớm hơn, nhưng mục tiêu chính tiến chậm hơn.':'Mục tiêu chính vẫn tiến nhanh, và bạn có thêm khoản dự phòng.'}</div>`}}}
+     else{const nS=months(NUM.E_TARGET,NUM.E_START,a,0);tr2.innerHTML=`<div class="kvr"><span>Quỹ an toàn đủ sau</span><b>${isFinite(nS)?'khoảng '+nS+' tháng':'—'}</b></div><div class="kvr"><span>Phần cho ${gn}</span><b>${tr(b)}/tháng</b></div><div class="hint">${b<=0?'Khi chia toàn bộ cho Quỹ an toàn, mục tiêu này chưa có khoản nào.':S.em>=50?'Quỹ an toàn đầy sớm hơn, nhưng mục tiêu chính tiến chậm hơn.':'Mục tiêu chính vẫn tiến nhanh, và bạn có thêm khoản dự phòng.'}</div>`}}}
    const hs=S.T>0?fm/S.T:0,mkT=v=>Math.min(14,Math.max(2,Math.ceil(v/hs*2)/2));const c=[['＋ Tăng thêm 1 triệu/tháng',()=>{S.T=Math.min(14,S.T+1)}],['－ Giảm 1 triệu/tháng',()=>{S.T=Math.max(2,S.T-1)}]];
-   if(fin&&n>0&&hs>0)c.push(['Kéo dài thêm 6 tháng',()=>{S.T=mkT(needMon(S.tgt,S.start,n+6,S.ret))}]);
+   if(fin&&n>0&&hs>0)c.push(['Kéo dài thêm 6 tháng',()=>{S.T=mkT(needMon(S.tgt,S.start,n+6,0))}]);
    gi('xch').innerHTML=c.map((x,i)=>`<button type="button" class="chip" data-c="${i}">${x[0]}</button>`).join('');QA(r,'[data-c]').forEach(bt=>bt.onclick=()=>{c[+bt.dataset.c][1]();touch();snd('tick');upd()});
    const bm=blockedMsg();gi('xgo').classList.toggle('dis',!!bm);gi('xgo').setAttribute('aria-disabled',!!bm);gi('xpick').textContent=bm};
   const E=gi('xEm');if(E){E.setAttribute('aria-label','Phần chia cho Quỹ an toàn, theo phần trăm');E.aEL('input',()=>{S.em=+E.value;touch();upd()})}
   const ad=gi('xadd');if(ad)ad.onclick=()=>{S.splitOpen=true;snd('tick');rr()};
   const rm=gi('xrm');if(rm)rm.onclick=()=>{S.splitOpen=false;S.em=0;touch();rr()};
-  QA(r,'[data-pl]').forEach(bt=>bt.onclick=()=>{const id=bt.dataset.pl;if(S.plan!==id){S.plan=id;S.insOK=false;S.consent=false;if(id==='protected')S.insRead=false;syncPlan();snd('tick')}rr()});
-  const xb=gi('xinsb');if(xb)xb.onclick=()=>insSheet(r);
-  gi('xhow').onclick=()=>{const a=emMon(),b=homeMon();openSheet(r,`<div class="kk">Cách tính</div><h3 class="ph3" style="font-size:21px">Mình tính như thế nào?</h3><div class="panel"><div class="kvr"><span>Còn thiếu</span><b>${tr(Math.max(0,S.tgt-S.start))}</b></div><div class="kvr"><span>Mỗi tháng dành cho mục tiêu</span><b>${tr(monv())}</b></div><div class="kvr"><span>Mức minh họa mỗi năm</span><b>${S.ret&&planOn()?vn(S.ret)+'%':'Chưa tính'}</b></div></div><div class="note2">${safe?'Toàn bộ khoản mỗi tháng đi vào Quỹ an toàn.':(a>0?tr(b)+' cho '+gn+', '+tr(a)+' cho Quỹ an toàn.':'Toàn bộ khoản mỗi tháng đi vào '+gn+'.')} ${S.ret&&planOn()?'Mức '+vn(S.ret)+'%/năm theo '+planOn().name+' là giả định mô phỏng, không phải lãi suất. Khoản cộng thêm '+vn(PLAN.bonus)+'% chưa tính vào kết quả.':''} Mức mục tiêu là ví dụ minh họa, chưa phải báo giá.</div><button class="btn o" id="xcl" style="margin-top:12px">Đã hiểu</button>`);Q(r,'#xcl').onclick=()=>closeSheet(r)};
+  const sp=gi('xspd');if(sp)sp.ontoggle=e=>{S.spd=e.target.open};
+  gi('xhow').onclick=()=>{const a=emMon(),b=homeMon();openSheet(r,`<div class="kk">Cách tính</div><h3 class="ph3" style="font-size:21px">Mình tính như thế nào?</h3><div class="panel"><div class="kvr"><span>Còn thiếu</span><b>${tr(Math.max(0,S.tgt-S.start))}</b></div><div class="kvr"><span>Mỗi tháng dành cho mục tiêu</span><b>${tr(monv())}</b></div><div class="kvr"><span>Mức minh họa mỗi năm</span><b>Chưa tính (so sánh ở bước sau)</b></div></div><div class="note2">${safe?'Toàn bộ khoản mỗi tháng đi vào Quỹ an toàn.':(a>0?tr(b)+' cho '+gn+', '+tr(a)+' cho Quỹ an toàn.':'Toàn bộ khoản mỗi tháng đi vào '+gn+'.')} Chưa tính lợi suất ở bước này; hai cách tích lũy được so sánh ở bước kế tiếp. Mức mục tiêu là ví dụ minh họa, chưa phải báo giá.</div><button class="btn o" id="xcl" style="margin-top:12px">Đã hiểu</button>`);Q(r,'#xcl').onclick=()=>closeSheet(r)};
   gi('xtg').aEL('input',e=>{S.tgt=+e.target.value;touch();upd()});gi('xst').aEL('input',e=>{S.start=+e.target.value;touch();upd()});gi('xmo').aEL('input',e=>{S.T=+e.target.value;touch();upd()});
   bindStp(r);upd();
-  gi('xgo').onclick=()=>{const m=blockedMsg();if(m){toast(r,m);const t=elig&&!S.plan?gi('xcards'):gi('xEm')||gi('xadd');if(t&&t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'center'});return}NEXT()}}});
+  gi('xgo').onclick=()=>{const m=blockedMsg();if(m){toast(r,m);const t=gi('xEm')||gi('xadd');if(t&&t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'center'});return}NEXT()}}});
+
+/* ---- 3b · Chọn cách tích lũy (sau simulation, trước xác nhận) ---- */
+ST.push({f:1,code:'Bước D2',date:'Tháng 1/2027 · ngày lương',
+ bank(){const O=PLAN.opt;return{sig:'Khách hàng đã có mục tiêu, khoản mỗi tháng, số tiền đã có và thời hạn cố định '+PLAN.months+' tháng.',dec:'Hai cách được mô phỏng riêng từ cùng một bộ input bằng calculator chung. Phương án B thêm tình huống biến cố theo kịch bản minh họa.',gr:'Không chọn sẵn phương án. Mức '+vn(O.basic.rate)+'% và '+vn(O.protected.rate)+'% là giả định minh họa, không phải lãi suất hay cam kết. Khoản cộng thêm '+vn(PLAN.bonus)+'% và quyền lợi bảo hiểm theo điều kiện hợp đồng.',kp:['Cấu hình phương án','Mô phỏng chung','Giả định minh bạch']}},
+ html(){syncPlan();const g=S.goal,fm=monv(),N=PLAN.months,O=PLAN.opt,A=planSim(O.basic,fm),B=planSim(O.protected,fm),mx=Math.max(A.normal,B.normal,B.event,1),
+  bar=(v,st)=>`<span class="rbar"><i style="width:${Math.max(4,Math.round(v/mx*100))}%;${st}"></i></span>`,
+  pc=(o,tag,body,note)=>`<button type="button" class="popt" data-pl="${o.id}" aria-pressed="${S.plan===o.id}"><span class="po-h"><i class="po-b">${tag}</i><b>${o.name}</b><i class="po-ck" aria-hidden="true"></i></span>${body}<span class="po-n">${note}</span></button>`;
+  const bodyA=`<span class="po-l">Quỹ dự kiến sau ${N} tháng</span><span class="po-v">${tr(A.normal)}</span>${bar(A.normal,'background:#3B6FD9')}`;
+  const bodyB=`<span class="po-l">Bình thường</span><span class="po-v">${tr(B.normal)}</span>${bar(B.normal,'background:#8C5BC7')}<span class="po-l" style="margin-top:14px">Có biến cố · minh họa</span><span class="po-v">${tr(B.event)}</span>${bar(B.event,'background:repeating-linear-gradient(135deg,#8C5BC7 0 6px,#B99BE0 6px 12px)')}`;
+  return `<div class="kk">Discover</div><h3 class="hero-h">Chọn cách tích lũy</h3><p class="psub">Cùng một khoản, cùng thời hạn ${N} tháng. Mỗi cách cho một kết quả dự kiến.</p>
+  <div class="inrow"><div><em>Mục tiêu</em><b>${GN[g]}</b></div><div><em>Mỗi tháng</em><b>${tr(fm)}</b></div><div><em>Đã có</em><b>${tr(S.start)}</b></div><div><em>Thời hạn</em><b>${N} tháng</b></div></div>
+  <div class="poptw">${pc(O.basic,'A',bodyA,'Mức minh họa '+vn(O.basic.rate)+'%*/năm. Có thể nhận thêm '+vn(PLAN.bonus)+'%* nếu duy trì đủ '+N+' tháng và đáp ứng điều kiện.')}</div>
+  <div class="poptw">${pc(O.protected,'B',bodyB,'Mức minh họa '+vn(O.protected.rate)+'%*/năm. Có thêm lớp bảo vệ khoản đóng; điều kiện và quyền lợi theo hợp đồng.')}
+   <div class="tlmini">${tlChips(B.tag,PLAN.storyMonths)}</div>${tlLegend}<button type="button" class="lnk sm" id="xstory">Xem tình huống chi tiết</button></div>
+  <div class="hint" style="margin:6px 0 0">* Mức minh họa để so sánh, không phải lãi suất hay cam kết. Kết quả là dự kiến và có thể khác thực tế.</div>
+  <div class="hint" id="xpick" style="margin:8px 0 0">${S.plan?'':'Chọn một cách để tiếp tục.'}</div>
+  <button class="btn ${S.plan?'':'dis'}" id="xgo" aria-disabled="${!S.plan}" style="margin-top:6px">Tiếp tục</button>`},
+ bind(r){QA(r,'[data-pl]').forEach(bt=>bt.onclick=()=>{const id=bt.dataset.pl;if(S.plan!==id){S.plan=id;S.insOK=false;S.consent=false;if(id==='protected')S.insRead=false;syncPlan();snd('tick')}rr()});
+  const xs=Q(r,'#xstory');if(xs)xs.onclick=()=>insSheet(r);
+  Q(r,'#xgo').onclick=()=>{if(!S.plan){toast(r,'Chọn Phương án A hoặc B để tiếp tục.');const t=Q(r,'.popt');if(t&&t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'center'});return}NEXT()}}});
 
 /* ---- 4 · E · Xác nhận (V4.2: một thẻ "Kế hoạch của bạn", chi tiết thu gọn, hai đồng ý tách riêng) ---- */
 ST.push({f:1,code:'Bước E',date:'Tháng 1/2027 · ngày 6',t:'Xác nhận đúng điều khách hàng đã hiểu',p:'Mai xem lại kế hoạch của mình, đồng ý rõ ràng và bắt đầu.',
@@ -1683,13 +1806,13 @@ ST.push({f:1,code:'Bước E',date:'Tháng 1/2027 · ngày 6',t:'Xác nhận đ�
   const leg=safe?`<span><i style="background:${COL.safe}"></i>Quỹ an toàn ${tr(tot)}</span>`:`<span><i style="background:${COL.goal}"></i>${gn} ${tr(m)}</span><span><i style="background:${COL.safe}"></i>Quỹ an toàn ${a>0?tr(a):'0 triệu · Chưa chọn'}</span>`;
   return `<div class="kk">Start</div><h3 class="hero-h">Kế hoạch của bạn</h3>
   <div class="pcard"><div class="pch"><div class="pci">${GI[S.goal]}</div><div><em>Kế hoạch dự kiến</em><b>${GN[S.goal]}</b></div></div><div class="pcbig">${tr(tot)}<small>/tháng</small></div><div class="sbar2" role="img" aria-label="Cách chia khoản tiền">${bar}</div><div class="pcl">${leg}</div><div class="pcdt">Dự kiến đạt: <b>${fin?(n===0?'Đã đủ':mmyy(n)):'—'}</b></div><div class="pcpl">${o?o.name:'Chưa chọn cách tích lũy'}</div></div>
-  <details class="dtl" id="xdet" ${S.detOpen?'open':''}><summary>Xem chi tiết</summary><div class="panel"><div class="kvr"><span>Ngày chuyển</span><b>${dd[S.debit]} hằng tháng</b></div><div class="kvr"><span>Từ</span><b>Tài khoản thanh toán</b></div>${o?`<div class="kvr"><span>Mức minh họa mỗi năm</span><b>${vn(o.rate)}%*</b></div>${isB()?'':`<div class="kvr"><span>Khoản cộng thêm ${vn(PLAN.bonus)}%*</span><b style="font-size:13px">Theo điều kiện, nếu duy trì đủ ${PLAN.months} tháng</b></div>`}<div class="kvr"><span>Bảo hiểm</span><b>${isB()?'Có':'Không kèm'}</b></div>${isB()?'<div class="kvr"><span>Phí bảo hiểm</span><b>Theo hợp đồng · đang cập nhật</b></div>':''}`:`<div class="kvr"><span>Giả định</span><b>Chưa tính mức minh họa</b></div>`}</div>
-   <div class="grp">Ngày chuyển sau kỳ lương</div><div class="chipg">${Object.keys(dd).map(k=>`<button class="chip ${S.debit===k?'on':''}" data-d="${k}">${dd[k]}${k==='d2'?' · gợi ý':''}</button>`).join('')}</div><div class="tgl2"><span>Tự động chuyển mỗi tháng</span><button class="sw ${S.auto?'on':''}" id="xauto" aria-label="Bật tắt tự động chuyển"></button></div><div class="hint">* Mức minh họa, không phải lãi suất hay cam kết.${isB()?' Quyền lợi, điều kiện, loại trừ và phí bảo hiểm theo hợp đồng chính thức.':''}</div></details>
+  <details class="dtl" id="xdet" ${S.detOpen?'open':''}><summary>Xem chi tiết</summary><div class="panel"><div class="kvr"><span>Ngày chuyển</span><b>${dd[S.debit]} hằng tháng</b></div><div class="kvr"><span>Từ</span><b>Tài khoản thanh toán</b></div>${o?`<div class="kvr"><span>Mức minh họa mỗi năm</span><b>${vn(o.rate)}%*</b></div>${isB()?'':`<div class="kvr"><span>Khoản cộng thêm ${vn(PLAN.bonus)}%*</span><b style="font-size:13px">Theo điều kiện, nếu duy trì đủ ${PLAN.months} tháng</b></div>`}<div class="kvr"><span>Bảo hiểm</span><b>${isB()?'Có':'Không kèm'}</b></div>${isB()?'<div class="kvr"><span>Phí bảo hiểm</span><b>Theo hợp đồng</b></div>':''}`:`<div class="kvr"><span>Giả định</span><b>Chưa tính mức minh họa</b></div>`}</div>
+   <div class="grp">Ngày chuyển sau kỳ lương</div><div class="chipg">${Object.keys(dd).map(k=>`<button class="chip ${S.debit===k?'on':''}" data-d="${k}">${dd[k]}${k==='d2'?' · gợi ý':''}</button>`).join('')}</div><div class="tgl2"><span>Tự động chuyển mỗi tháng</span><button class="sw ${S.auto?'on':''}" id="xauto" aria-label="Bật tắt tự động chuyển"></button></div><div class="hint">* Mức minh họa, không phải lãi suất hay cam kết.${isB()?' Quyền lợi, điều kiện, loại trừ và phí bảo hiểm theo hợp đồng chính thức.':''}</div></details>${planElig()?'<button class="lnk sm" id="xpl" type="button">'+(S.plan?'Đổi cách tích lũy':'Chọn cách tích lũy')+'</button>':''}
   ${S.auto?`<label class="chk"><input type="checkbox" id="xcon" ${S.consent?'checked':''}><span>Tôi đồng ý tự động chuyển ${tr(tot)} vào ${dd[S.debit].toLowerCase()} hằng tháng. Tôi có thể tạm dừng, đổi hoặc dừng bất kỳ lúc nào.</span></label>`:'<div class="note2">Bạn sẽ tự chuyển khoản mỗi tháng. Bật lại tự động trong phần chi tiết nếu muốn.</div>'}
-  ${isB()?`<label class="chk ins"><input type="checkbox" id="xins" ${S.insOK?'checked':''}><span>Tôi đã xem quyền lợi, điều kiện, loại trừ và phí bảo hiểm, và đồng ý đăng ký bảo hiểm.</span></label><button class="lnk" id="xdoc">Xem quyền lợi bảo hiểm</button>`:''}<div style="height:8px"></div><button class="btn" id="xgo" ${(S.consent||!S.auto)&&(!isB()||S.insOK)?'':'disabled'}>${isB()?'Xác nhận kế hoạch':'Đồng ý và bắt đầu'}</button><button class="lnk" id="xedit">Sửa kế hoạch</button><div class="note2">Ví dụ minh họa. Không phải ưu đãi hay cam kết.</div>`},
+  ${isB()?`<label class="chk ins"><input type="checkbox" id="xins" ${S.insOK?'checked':''}><span>Tôi đã xem quyền lợi, điều kiện, loại trừ và phí bảo hiểm, và đồng ý đăng ký bảo hiểm.</span></label><button class="lnk" id="xdoc">Xem quyền lợi bảo hiểm</button>`:''}<div style="height:8px"></div><button class="btn" id="xgo" ${(S.consent||!S.auto)&&(!isB()||S.insOK)&&(!planElig()||S.plan)?'':'disabled'}>${isB()?'Xác nhận kế hoạch':'Đồng ý và bắt đầu'}</button><button class="lnk" id="xedit">Sửa kế hoạch</button><div class="note2">Ví dụ minh họa. Không phải ưu đãi hay cam kết.</div>`},
  bind(r){QA(r,'[data-d]').forEach(b=>b.onclick=()=>{S.debit=b.dataset.d;S.consent=false;rr()});Q(r,'#xauto').onclick=()=>{S.auto=!S.auto;rr()};
   Q(r,'#xdet').ontoggle=e=>{S.detOpen=e.target.open};
-  Q(r,'#xedit').onclick=()=>window.expJump(3);const okgo=()=>{Q(r,'#xgo').disabled=!((S.consent||!S.auto)&&(!isB()||S.insOK))};
+  Q(r,'#xedit').onclick=()=>window.expJump(3);const xpl=Q(r,'#xpl');if(xpl)xpl.onclick=()=>window.expJump(4);const okgo=()=>{Q(r,'#xgo').disabled=!((S.consent||!S.auto)&&(!isB()||S.insOK)&&(!planElig()||S.plan))};
   const xc=Q(r,'#xcon');if(xc)xc.onchange=e=>{S.consent=e.target.checked;okgo()};
   const xi=Q(r,'#xins');if(xi)xi.onchange=e=>{if(e.target.checked&&!S.insRead){e.target.checked=false;S.insOK=false;insSheet(r);return}S.insOK=e.target.checked;okgo()};
   const xd=Q(r,'#xdoc');if(xd)xd.onclick=()=>insSheet(r);
@@ -1739,16 +1862,13 @@ ST.push({code:'Bước G',date:'Tháng 7/2027 · sau 6 tháng',w(){return tabEm(
 ST.push({f:2,code:'Bước H',date:'Tháng 7/2027',t:'Nhắc đúng lúc, một lần, có lý do',p:'Ba nhắc nhở nhỏ. Mỗi cái nói rõ vì sao, cho phép để sau hoặc tắt. Không hối thúc, không bán thêm.',
  bank:{sig:'Tháng này lương về cao hơn thường lệ. Kế hoạch đang đi đúng nhịp. Sắp đến mốc 12 tháng của kế hoạch nhà.',dec:'Chọn tối đa vài nhắc nhở có tác động rõ. Gợi ý thêm tiền kèm tác động thời gian cụ thể.',gr:'Mỗi nhắc nhở chỉ gửi một lần, có “để sau” và tắt hẳn. Không ép.',kp:['Next Best Action','Giới hạn tần suất']},
  html(){const t=trk(),nm=t.name==='Quỹ an toàn'?'quỹ an toàn':t.name.toLowerCase(),Nm=nm.charAt(0).toUpperCase()+nm.slice(1),b6=t.bal(6),nd=S.nds,m0=t.from(b6),m1=t.from(b6+12),dg=Math.max(0,m0-m1);const card=(id,ic,t2,rs,acts)=>nd[id]==='x'?'':`<div class="nd2" id="${id}"><button class="x" data-x="${id}" aria-label="Ẩn">✕</button><div class="nt"><div class="ni">${ic}</div><div><b>${t2}</b><span class="rs">${rs}</span></div></div><div class="na">${acts}</div></div>`;
-  return `<div class="kk">Grow</div><h3 class="hero-h">Có một điều mới trong kế hoạch của bạn.</h3>${(()=>{const mH=S.hM==null?6:S.hM,bH=t.bal(mH),pH=Math.min(1,bH/t.tgt);return `<div class="hring"><div class="ringw s" id="xhr">${ring(pH,COL.goal)}<div class="ringc"><b id="xhp">${Math.round(pH*100)}%</b></div></div><div><b id="xhb">Bạn đã đi được ${Math.round(pH*100)}%</b><span id="xhl">Còn ${tr(Math.max(0,t.tgt-bH))}</span></div></div><div class="rg"><div class="scrubl"><span>Tháng 0</span><b id="xhmv" style="color:var(--ink)">Tháng ${mH}</b><span>24</span></div>${rng('xhm',0,24,1,mH)}</div>`})()}${card('n1','💰','Khoản thưởng tháng này có thể giúp bạn đến mục tiêu sớm hơn',nd.topup?`Bạn đã thêm ${nd.topup} triệu vào ${nm}. Cảm ơn bạn đã chủ động.`:`Bạn muốn thử không? Thêm 12 triệu từ khoản thưởng ${dg>0?'có thể giúp bạn đến mục tiêu sớm hơn khoảng '+dg+' tháng.':'có thể giúp bạn tiến gần mục tiêu hơn.'}`,nd.topup?'':'<button class="btn s" data-a="top">Thêm vào kế hoạch</button><button class="btn s o" data-a="later">Để sau</button>')}${card('n2','🎯','Mọi thứ vẫn đúng kế hoạch',`${Nm} đã có ${tr(b6)}, khoảng ${Math.min(100,Math.round(b6/t.tgt*100))}% mục tiêu. Bạn không cần làm gì thêm.`,'<button class="btn s o" data-a="ms">Cảm ơn, mình biết rồi</button>')}${S.goal==='safe'?'':card('n3','🏠','Sắp đến mốc 12 tháng của kế hoạch nhà','Một dịp để xem lại giả định giá và những gì đã chuẩn bị.','<button class="btn s" data-a="home">Xem kế hoạch</button>')}${Object.keys(nd).length&&['n1','n2',...(S.goal==='safe'?[]:['n3'])].every(k=>nd[k]==='x')?'<div class="okbox">Bạn đã xem hết. Nhắc nhở mới sẽ chỉ xuất hiện khi có điều đáng chú ý.</div>':''}<div class="hint">Mỗi nhắc nhở gửi một lần. Có thể tắt trong Cài đặt nhắc nhở.</div>`},
+  return `<div class="kk">Grow</div><h3 class="hero-h">Có một điều mới trong kế hoạch của bạn.</h3>${(()=>{const mH=S.hM==null?6:S.hM,bH=t.bal(mH),pH=Math.min(1,bH/t.tgt);return `<div class="hring"><div class="ringw s" id="xhr">${ring(pH,COL.goal)}<div class="ringc"><b id="xhp">${Math.round(pH*100)}%</b></div></div><div><b id="xhb">Bạn đã đi được ${Math.round(pH*100)}%</b><span id="xhl">Còn ${tr(Math.max(0,t.tgt-bH))}</span></div></div><div class="rg"><div class="scrubl"><span>Tháng 0</span><b id="xhmv" style="color:var(--ink)">Tháng ${mH}</b><span>24</span></div>${rng('xhm',0,24,1,mH)}</div>`})()}${card('n1','💰','Bạn có một khoản dư trong tháng này?',nd.topup?`Đã lưu mô phỏng ${f1(nd.topup.amt)} triệu: ${nd.topup.mode==='fund'?'quỹ cuối kỳ cao hơn':'giảm khoản đóng hàng tháng'}. Thời hạn mục tiêu giữ nguyên.`:'Bạn có thể dùng khoản dư một lần để quỹ cuối kỳ cao hơn, hoặc giảm khoản đóng hàng tháng. Thời hạn mục tiêu giữ nguyên.',nd.topup?'':'<button class="btn s" data-a="top">Mô phỏng khoản dư</button><button class="btn s o" data-a="later">Để sau</button>')}${card('n2','🎯','Mọi thứ vẫn đúng kế hoạch',`${Nm} đã có ${tr(b6)}, khoảng ${Math.min(100,Math.round(b6/t.tgt*100))}% mục tiêu. Bạn không cần làm gì thêm.`,'<button class="btn s o" data-a="ms">Cảm ơn, mình biết rồi</button>')}${S.goal==='safe'?'':card('n3','🏠','Sắp đến mốc 12 tháng của kế hoạch nhà','Một dịp để xem lại giả định giá và những gì đã chuẩn bị.','<button class="btn s" data-a="home">Xem kế hoạch</button>')}${Object.keys(nd).length&&['n1','n2',...(S.goal==='safe'?[]:['n3'])].every(k=>nd[k]==='x')?'<div class="okbox">Bạn đã xem hết. Nhắc nhở mới sẽ chỉ xuất hiện khi có điều đáng chú ý.</div>':''}<div class="hint">Mỗi nhắc nhở gửi một lần. Có thể tắt trong Cài đặt nhắc nhở.</div>`},
  bind(r){const hm=Q(r,'#xhm');if(hm)hm.aEL('input',e=>{S.hM=+e.target.value;const t=trk(),b=t.bal(S.hM),p=Math.min(1,b/t.tgt);setRing(Q(r,'#xhr'),p);Q(r,'#xhp').textContent=Math.round(p*100)+'%';Q(r,'#xhb').textContent='Bạn đã đi được '+Math.round(p*100)+'%';Q(r,'#xhl').textContent='Còn '+tr(Math.max(0,t.tgt-b));Q(r,'#xhmv').textContent='Tháng '+S.hM});QA(r,'[data-x]').forEach(b=>b.onclick=()=>{S.nds[b.dataset.x]='x';toast(r,'Đã ẩn. Bạn có thể bật lại trong Cài đặt nhắc nhở.');rr()});
   QA(r,'[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
    if(a==='later'){toast(r,'Đã hẹn nhắc lại vào kỳ lương tới.');b.closest('.nd2').style.opacity=.5}
    else if(a==='ms')toast(r,'Mình sẽ chỉ nhắc khi có điều đáng chú ý.');
    else if(a==='home')NEXT();
-   else{const t=trk(),nm=t.name==='Quỹ an toàn'?'quỹ an toàn':t.name.toLowerCase(),b6=t.bal(6);const upd=x=>{const m0=t.from(b6),m1=t.from(b6+x);Q(r,'#xtuv').textContent=tr(x);Q(r,'#xtuo').textContent=m1+' tháng nữa'+(m0-m1>0?' (sớm hơn '+(m0-m1)+' tháng)':'');Q(r,'#xtub').textContent=m0+' tháng nữa'};
-    openSheet(r,`<div class="kk">Thêm vào ${nm}</div><h3 class="ph3" style="font-size:21px">Thêm một khoản vào tháng này</h3><div class="rg"><div class="rl"><span>Số tiền thêm</span><b id="xtuv"></b></div>${rng('xtu',0,30,1,12)}</div><div class="cmpc"><div><h5>Không thêm</h5><div class="kvr"><span>Còn</span><b id="xtub"></b></div></div><div class="b"><h5>Có thêm</h5><div class="kvr"><span>Còn</span><b id="xtuo"></b></div></div></div><div class="note2">${S.ret?'Giả định khoản đóng không đổi, mức minh họa '+vn(S.ret)+'%/năm.':'Giả định khoản đóng không đổi, chưa tính lợi suất.'}${t.name==='Quỹ an toàn'?' Bạn có thể rút phần có thể dùng ngay khi cần.':''}</div><button class="btn" id="xtuc" style="margin-top:12px">Thêm vào kế hoạch</button>`);
-    initRanges(Q(r,'.sheet'));const tu=Q(r,'#xtu');tu.aEL('input',()=>upd(+tu.value));upd(12);
-    Q(r,'#xtuc').onclick=()=>{S.nds.topup=+tu.value;closeSheet(r);snd('ok');fireAt(r,40);rr()}}})}});
+   else topupSheet(r)})}});
 
 /* ---- 8 · I ---- */
 ST.push({f:2,code:'Bước I',date:'Tháng 1/2028 · mốc 12 tháng',t:'Mua nhà: chuẩn bị trước, quyết định sau',p:'Ở tháng 12, Mai xem mình đã sẵn sàng đến đâu. Ở tháng 24 đến 36, cô so sánh mua sớm và đợi thêm. Quyết định luôn là của Mai.',
@@ -1799,7 +1919,7 @@ ST.push({f:3,code:'Bước K',date:'Tháng 3/2028',t:'Bốn cách đi tiếp, xe
 ST.push({f:3,code:'Bước L',date:'Tháng 3/2028',t:'Kế hoạch được tính lại, không phải làm lại từ đầu',p:'Mai xác nhận kế hoạch mới. Khi thu nhập trở lại, một nhắc nhở nhẹ giúp cô quay về mức cũ chỉ bằng một chạm.',
  bank:{sig:'Khách hàng đã chọn cách điều chỉnh.',dec:'Tính lại thời gian hoàn thành, giữ nguyên số đã dành, lên lịch xem lại khi lương trở lại bình thường.',gr:'Mọi thay đổi cần xác nhận của khách hàng. Có thể quay lại kế hoạch cũ bất kỳ lúc nào.',kp:['Tính lại kế hoạch','Tự động nhắc khôi phục']},
  html(){const I=impact(),pro=S.chg==='protect',nm={reduce:'Giảm khoản đóng tạm thời',pause:'Tạm dừng '+S.pauseM+' tháng',protect:'Quyền lợi bảo hiểm (concept)',liquid:'Rút một phần'}[S.chg],mon=pro?null:(S.chg==='reduce'?S.redMon:S.chg==='pause'?0:S.T),w=v=>Math.max(v>0?8:0,Math.round(v/S.T*100));
-  return `<div class="kk">Adapt</div><h3 class="hero-h">${S.confirmed?'Bạn đã cập nhật kế hoạch.':'Đây là kế hoạch mới của bạn.'}</h3><p class="psub">${pro?'Quyền lợi bảo hiểm chưa thể tính ở bản concept.':'Bạn dành '+(mon===0?'0 triệu':tr(mon))+'/tháng; dự kiến đạt vào '+mmyy(I.end)+'.'}</p><div class="chipg"><span class="chip on" style="pointer-events:none">${nm}</span></div>
+  return `<div class="kk">Adapt</div><h3 class="hero-h">${S.confirmed?'Bạn đã cập nhật kế hoạch.':'Đây là kế hoạch mới của bạn.'}</h3><p class="psub">${pro?'Quyền lợi bảo hiểm phụ thuộc điều kiện hợp đồng, chưa tính vào kế hoạch này.':'Bạn dành '+(mon===0?'0 triệu':tr(mon))+'/tháng; dự kiến đạt vào '+mmyy(I.end)+'.'}</p><div class="chipg"><span class="chip on" style="pointer-events:none">${nm}</span></div>
   <div class="panel"><div class="ib"><span>Cũ</span><div><i style="width:100%"></i></div><b>${tr(S.T)}</b></div><div class="ib new"><span>Mới</span><div><i style="width:${pro?100:Math.min(100,w(mon))}%"></i></div><b>${pro?tr(S.T):(mon===0?'0 triệu':tr(mon))}</b></div>${pro?'':impBars(I)}<div class="hint" style="margin:6px 0 0">${I.txt} Số tiền đã dành vẫn nguyên.</div></div><div style="height:6px"></div>${S.confirmed?`<div class="hold back"><span style="font-size:22px">↩️</span><div><b>Khi lương trở lại</b><br>Quay về ${tr(S.T)}/tháng chỉ bằng một chạm.</div></div><button class="btn o" id="xres" style="margin-top:8px">Quay về kế hoạch cũ từ kỳ lương tới</button><div style="height:8px"></div><button class="btn g" id="xgo">Sang hành trình Học cho con →</button>`:`<button class="btn" id="xcf">Xác nhận kế hoạch mới</button>`}`},
  bind(r){const c=Q(r,'#xcf');if(c)c.onclick=()=>{S.confirmed=true;snd('ok');rr();toast(r,'Đã cập nhật kế hoạch của bạn.')};
   const s=Q(r,'#xres');if(s)s.onclick=()=>{S.chg='reduce';S.confirmed=false;toast(r,'Đã quay về khoản dành '+tr(S.T)+' từ kỳ lương tới.');setTimeout(()=>{rr()},900)};
@@ -1848,7 +1968,8 @@ const MOMS=[['Chọn','Điều gì quan trọng với bạn?'],['Tính thử','M
 const COPY=[[0,'Một khoản nhỏ hôm nay, một dự định rõ ràng hơn.','Lương về, Mai chưa cần tự tính mọi thứ. Ngân hàng chỉ gợi ý nhẹ nhàng.'],
 [0,'Điều quan trọng nhất lúc này.','Mai chỉ cần chọn điều muốn chuẩn bị. Phần còn lại, cô sẽ được hỗ trợ từng bước.'],
 [1,'Vừa sức, không áp lực.','Mai chọn khoản dành mỗi tháng. Ngân hàng cho thấy vì sao mức này phù hợp.'],
-[1,'Nhìn thấy trước khi bắt đầu.','Mai thấy số tiền, thời gian dự kiến, tự quyết định có chia thêm cho Quỹ an toàn hay không, rồi chọn cách tích lũy.'],
+[1,'Nhìn thấy trước khi bắt đầu.','Mai thấy mục tiêu cần bao lâu và số dư quỹ dự kiến, rồi tự quyết định có chia thêm cho Quỹ an toàn hay không.'],
+[1,'Hai cách, một lựa chọn của bạn.','Cùng khoản, cùng thời hạn. Mai xem kết quả dự kiến của từng cách rồi tự chọn.'],
 [2,'Một bước xác nhận rõ ràng.','Mai biết chính xác khoản nào, ngày nào được chuyển. Có thể sửa hoặc dừng sau này.'],
 [3,'Mỗi đồng đều có chỗ của nó.','Phần chi tiêu ở lại tài khoản. Phần dành cho mục tiêu đi đúng nơi.'],
 [3,'Mỗi tháng thêm một bước.','Mục tiêu hiện dần theo số tiền Mai đã chuẩn bị.'],
@@ -1861,7 +1982,7 @@ const COPY=[[0,'Một khoản nhỏ hôm nay, một dự định rõ ràng hơn.
 [4,'Mỗi chặng, con tiến thêm một bước.','Tiến độ là một cuốn lịch học với các mốc 25, 50, 75 và 100%.'],
 [4,'Gần ngày đóng, tiền cần sẵn sàng.','Lúc này, có tiền đúng ngày quan trọng hơn phần tăng thêm.'],
 [4,'Học phí đã sẵn sàng.','Thanh toán đúng hạn, phần còn lại đi tiếp theo lựa chọn của Mai.']];
-const WI=['warm','warm','safe','safe','safe','safe','safe','safe','home','safe','safe','safe','edu','edu','edu','edu'];
+const WI=['warm','warm','safe','safe','safe','safe','safe','safe','safe','home','safe','safe','safe','edu','edu','edu','edu'];
 function themeNow(){const st=ST[CURK],w=typeof st.w==='function'?st.w():(st.w||WI[CURK]||'warm'),t=THEME[w]||THEME.warm,e=$('#s-exp');e.style.setProperty('--w1',t[0]);e.style.setProperty('--w2',t[1])}
 function renderStep(k){
   const my=++XT,dead=()=>XT!==my;CURK=k;const st=ST[k],cp=COPY[k],mom=cp[0];
@@ -1875,7 +1996,9 @@ function renderStep(k){
   themeNow();
   SCR.innerHTML=shell(st.html());initRanges(SCR);st.bind(SCR,dead);Q(SCR,'.scrim').onclick=()=>closeSheet(SCR)}
 $('#behindBtn').addEventListener('click',()=>{const o=$('#bank').classList.toggle('open');$('#behindBtn').setAttribute('aria-pressed',o)});
-H['s-exp']=(k)=>{if(k===0)S=S0();ST[1].more=false;renderStep(k)};
+let LKX=0;const PLK=()=>ST.findIndex(s=>s.code==='Bước D2');
+H['s-exp']=(k)=>{if(k===0){const g0=OBGOAL;S=S0();if(g0)S.goal=g0}ST[1].more=false;
+  if(k===PLK()&&!planElig()){const d=LKX>k?-1:1;LKX=k;window.expJump(k+d);return}LKX=k;renderStep(k)};
 $('#replay').addEventListener('click',()=>{if(CURK<=1){S=S0();ST[1].more=false}renderStep(CURK)});
 
 /* ============ PROTECTION PHONE ============ */
@@ -1949,7 +2072,7 @@ function syncView(){if(!MOBILE||cur<0)return;const bt=BEATS[cur],sl=SL[bt.i],isE
   [$('#s-b1'),$('#s-idea'),SCR].forEach(x=>x&&x.classList.toggle('mcur',x===el));
   const dk=sl.classList.contains('dark');app.classList.toggle('m-dark',dk);document.body.classList.toggle('m-dark',dk);
   $('#mstep').textContent='Bước '+(cur+1)+'/'+BEATS.length;$('#mbari').style.width=((cur+1)/BEATS.length*100)+'%';
-  $('#mback0').hidden=cur===0;$('#mnext').hidden=isExp;$('#mfoot').hidden=isExp;$('#mnext').textContent=cur===0?'Bắt đầu':cur===1?'Thử ngay':'Tiếp tục';
+  $('#mback0').hidden=cur===0;$('#mnext').hidden=isExp;$('#mfoot').hidden=isExp;$('#mnext').textContent=cur===0?'Bắt đầu':cur===1?'Bắt đầu kế hoạch':'Tiếp tục';
     document.body.classList.remove('sheet-open')}
 const next=()=>{if(cur>=BEATS.length-1){try{toast(SCR,'Bạn đã xem hết phần trải nghiệm thử.')}catch(e){}return}show(cur+1)},prev=()=>show(cur-1);
 window.expNext=next;window.expJump=i=>show(EXP0+Math.min(i,FLOW.expSteps-1));
