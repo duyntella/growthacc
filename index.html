@@ -1010,6 +1010,12 @@ body.mobile-web .scr .popt,body.mobile-web .scr .msb{min-height:44px}
 .rleg small{display:block;font-size:11px;color:var(--mute);margin-top:2px;line-height:1.2}
 .rleg .z b{color:#A5ABC4}
 @media (prefers-reduced-motion:reduce){.rstk i{animation:none}}
+
+/* ===== v10 · tắt zoom khi chạm đúp (vẫn cho phép pinch-zoom để hỗ trợ tiếp cận) ===== */
+html.mobile-web,body.mobile-web,body.mobile-web #customer-app,body.mobile-web #customer-app *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.mobile-web #customer-app input[type=range]{touch-action:pan-y}
+body.mobile-web #customer-app #s-b1 .vis{touch-action:pan-x pan-y}
+body.mobile-web button,body.mobile-web [role=button],body.mobile-web summary,body.mobile-web label,body.mobile-web .chip,body.mobile-web .opt,body.mobile-web .gcard,body.mobile-web .popt,body.mobile-web .obt2,body.mobile-web .stp,body.mobile-web .obs,body.mobile-web .seg,body.mobile-web .mb,body.mobile-web .btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style></head><body>
 <div id="stage">
 <!-- ===== CHƯƠNG 01 · KHỞI ĐẦU ===== -->
@@ -1292,7 +1298,8 @@ const pmt=(P,rate,yrs)=>{const r=rate/1200,n=yrs*12;return P*r/(1-Math.pow(1+r,-
 const tgtLim=()=>S.goal==='home'?{mn:50,mx:NUM.HOME_TGT_MAX,st:50}:{mn:60,mx:300,st:10}; /* Mua nhà: 50 triệu đến 2 tỷ; mục tiêu khác giữ 60-300 triệu */
 const snapTgt=()=>{const L=tgtLim();S.tgt=clamp(Math.round((S.tgt-L.mn)/L.st)*L.st+L.mn,L.mn,L.mx)};
 const emTgt=()=>S.goal==='home'?NUM.E_TARGET:S.tgt; /* mục tiêu của Quỹ an toàn không đi theo trần 2 tỷ của Mua nhà */
-const S0=()=>({goal:'home',T:9,em:0,tgt:150,start:30,ret:0,splitOpen:false,insRead:false,calcOpen:false,debit:'d2',auto:true,consent:false,created:false,
+const defTgt=g=>g==='home'?NUM.HOME_TGT_MAX:NUM.E_TARGET; /* mục tiêu mặc định: Mua nhà 2 tỷ; mục tiêu khác 150 triệu */
+const S0=()=>({goal:'home',T:9,em:0,tgt:NUM.HOME_TGT_MAX,start:30,ret:0,splitOpen:false,insRead:false,calcOpen:false,debit:'d2',auto:true,consent:false,created:false,
   month:6,lay:null,tab:'em',hm:12,ready:new Set(),hscn:30,
   chg:'reduce',redMon:4,pauseM:2,wd:20,confirmed:false,
   eduAmt:60,eduN:18,eduPurpose:'Học phí kỳ tới',eduM:0,eduLeft:18,eduPaid:false,nds:{},tryOpen:false,plan:null,insOK:false,tlM:null,insSt:0,bScn:'event'});
@@ -1396,7 +1403,7 @@ let OBGOAL=null;
   const G=[['home','home','Mua nhà','Căn nhà đầu tiên'],['edu','cap','Học cho con','Học phí đúng hạn'],['trip','plane','Chuyến đi','Đi mà không lo'],['safe','shield','Quỹ an toàn','Yên tâm khi đổi thay']];
   r2.insertAdjacentHTML('beforeend',`<div class="obm" id="ob2"><div class="obk">Make Tomorrow Feel Real</div><h2 class="obh">Đừng chỉ để dành tiền. <span>Hãy chuẩn bị cho điều tiền sẽ làm được.</span></h2><p class="obp">Chạm để chọn điều bạn muốn chuẩn bị. Mình sẽ cùng tính ở bước sau.</p>
    <div class="obg" role="group" aria-label="Chọn mục tiêu">${G.map(g=>`<button type="button" class="obt2" data-og="${g[0]}" aria-pressed="false">${icon(g[1],'#F2C14E',5,0)}<b>${g[2]}</b><span>${g[3]}</span></button>`).join('')}</div><p class="obt">Có thể đổi mục tiêu ở bước sau · Prototype tương tác</p></div>`);
-  const sel=g=>{OBGOAL=g;S.goal=g;$$('#ob2 [data-og]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.og===g))};
+  const sel=g=>{OBGOAL=g;if(S.goal!==g){S.goal=g;S.tgt=defTgt(g)}$$('#ob2 [data-og]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.og===g))};
   $$('#ob2 [data-og]').forEach(b=>b.onclick=()=>{sel(b.dataset.og);snd('tick')});sel('home');
 })();
 /* ---------- Promise ---------- */
@@ -1744,7 +1751,7 @@ ST.push({code:'Bước A',date:'Tháng 1/2027 · ngày lương',w(){return S.goa
   const sub={home:'Tổ ấm đang gần hơn',safe:'Có một nơi để yên tâm',edu:'Mở đường cho tương lai',trip:'Một chuyến đi thành hình',buy:'Trong khả năng của mình',retire:'Rất dài hạn',fix:'Trung hạn',car:'Trung hạn'};
   const pv={safe:()=>worldSafe(3),home:()=>worldHome(.5),edu:()=>worldEdu(.5),trip:()=>worldTravel(.5),buy:()=>worldBuy(.5)}[S.goal];
   return `<div class="kk">Dream</div><h3 class="hero-h">Bạn đang muốn chuẩn bị cho điều gì?</h3><p class="psub">Chọn điều quan trọng nhất với bạn lúc này.</p><div class="gcg">${ids.map(i=>{const W={safe:()=>worldSafe(3),home:()=>worldHome(.6),edu:()=>worldEdu(.6),trip:()=>worldTravel(.6),buy:()=>worldBuy(.6)}[i],D={safe:'Có khoản dự phòng để yên tâm hơn.',home:'Từng bước chuẩn bị cho tổ ấm.',edu:'Chuẩn bị học phí đúng lúc con cần.',trip:'Dành dụm cho chuyến đi cả nhà mong chờ.',buy:'Món đồ mong muốn, trong khả năng.'}[i]||sub[i];return `<button class="gcard ${S.goal===i?'sel':''}" data-g="${i}"><div class="gcv">${W?W():'<div class="big">'+GI[i]+'</div>'}</div><b>${GN[i]}</b><span>${D}</span></button>`}).join('')}</div>${this.more?'':'<button class="lnk" id="xmore">Xem thêm mục tiêu</button>'}<div style="height:12px"></div><button class="btn" id="xgo">Chọn mục tiêu này</button>`},
- bind(r){QA(r,'[data-g]').forEach(b=>b.onclick=()=>{S.goal=b.dataset.g;syncPlan();snd('tick');rr()});const m=Q(r,'#xmore');if(m)m.onclick=()=>{this.more=true;rr()};Q(r,'#xgo').onclick=()=>{syncPlan();NEXT()}}});
+ bind(r){QA(r,'[data-g]').forEach(b=>b.onclick=()=>{if(S.goal!==b.dataset.g){S.goal=b.dataset.g;S.tgt=defTgt(S.goal)}syncPlan();snd('tick');rr()});const m=Q(r,'#xmore');if(m)m.onclick=()=>{this.more=true;rr()};Q(r,'#xgo').onclick=()=>{syncPlan();NEXT()}}});
 
 /* ---- 2 · B ---- */
 ST.push({code:'Bước B',date:'Tháng 1/2027 · ngày lương',w:'safe',
@@ -2033,7 +2040,7 @@ function renderStep(k){
   SCR.innerHTML=shell(st.html());initRanges(SCR);st.bind(SCR,dead);Q(SCR,'.scrim').onclick=()=>closeSheet(SCR)}
 $('#behindBtn').addEventListener('click',()=>{const o=$('#bank').classList.toggle('open');$('#behindBtn').setAttribute('aria-pressed',o)});
 let LKX=0;const PLK=()=>ST.findIndex(s=>s.code==='Bước D2');
-H['s-exp']=(k)=>{if(k===0){const g0=OBGOAL;S=S0();if(g0)S.goal=g0}ST[1].more=false;
+H['s-exp']=(k)=>{if(k===0){const g0=OBGOAL;S=S0();if(g0){S.goal=g0;S.tgt=defTgt(g0)}}ST[1].more=false;
   if(k===PLK()&&!planElig()){const d=LKX>k?-1:1;LKX=k;window.expJump(k+d);return}LKX=k;renderStep(k)};
 $('#replay').addEventListener('click',()=>{if(CURK<=1){S=S0();ST[1].more=false}renderStep(CURK)});
 
